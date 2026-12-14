@@ -116,6 +116,8 @@ export class Providers {
         active = previous.id
       } else if (data.action === 'save') {
         const p = this.#clean(data.profile)
+        if (this.includesSecret(JSON.stringify(p)))
+          throw notice('请勿在连接名称、模型或地址中填写已保存的密钥。')
         if (previous && !data.secret && (previous.url !== p.url || previous.protocol !== p.protocol)) {
           throw notice('服务地址或协议已更改，请重新填写适用于此地址的 API 密钥。')
         }

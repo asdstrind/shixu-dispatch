@@ -152,7 +152,10 @@ def engine():
     out = io.BytesIO()
     with ZipFile(out, "w") as z:
         for name, data in sorted(inputs.items()):
-            z.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=8)
+            entry = ZipInfo(name)
+            # Do not let the builder OS change the central directory or app cache key.
+            entry.create_system = 3
+            z.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=8)
     return out.getvalue()
 
 

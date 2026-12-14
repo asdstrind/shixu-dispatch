@@ -87,7 +87,8 @@ export function connections(vm, pick) {
   }
   f.elements.protocol.onchange = toggle
   toggle()
-  f.oninput = () => {
+  f.oninput = (event) => {
+    if (web && ['url', 'protocol'].includes(event.target.name)) f.elements.key.value = ''
     f.dataset.dirty = 'yes'
     for (const btn of f.querySelectorAll('[data-act="probe"],[data-act="select-profile"]'))
       btn.disabled = true

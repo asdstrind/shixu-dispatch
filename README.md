@@ -85,6 +85,6 @@ node qa/engine.mjs
 python browser/serve.py
 ```
 
-预览地址为 [本机 39563 端口的 /shixu-dispatch/](http://127.0.0.1:39563/shixu-dispatch/)。在新终端运行 `npm ci --prefix qa --ignore-scripts` 和 `node qa/web.mjs` 可测试首次设置、密钥清除、重定向拦截与跨设备隔离，所有模型请求由测试替身接管。
+预览地址为 [本机 39563 端口的 /shixu-dispatch/](http://127.0.0.1:39563/shixu-dispatch/)。在新终端运行 `npm ci --prefix qa --ignore-scripts` 和 `node qa/web.mjs` 可测试首次设置、密钥清除、重定向拦截与跨设备隔离，所有模型请求由测试替身接管。安装 Edge 后可运行 `node qa/reopen.mjs`，用两个临时用户目录和五次独立进程启动，复核自动解锁、沙盘分支隔离与清除。
 
 网页版通过 [Pyodide](https://pyodide.org/en/stable/usage/webworker.html) 在独立 Web Worker 中执行 Python 与 SQLite。请用支持 WebAssembly、Web Crypto 和 Web Locks 的现代浏览器。建议部署在独立的 HTTPS 源，按 JavaScript 提供 `.mjs`，按 `application/wasm` 提供 `.wasm`。首次加载需下载运行时。打开多个标签页时，后开的页面会等待已有工作台关闭，以免覆盖记录。运行时归属见[第三方说明](./browser/NOTICE.txt)。

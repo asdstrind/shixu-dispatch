@@ -85,6 +85,6 @@ node qa/engine.mjs
 python browser/serve.py
 ```
 
-Open the [loopback preview](http://127.0.0.1:39563/shixu-dispatch/). In a second terminal, run `npm ci --prefix qa --ignore-scripts` and `node qa/web.mjs` for the first-use, key removal, redirect and device isolation checks. All provider requests are intercepted by test doubles.
+Open the [loopback preview](http://127.0.0.1:39563/shixu-dispatch/). In a second terminal, run `npm ci --prefix qa --ignore-scripts` and `node qa/web.mjs` for the first-use, key removal, redirect and device isolation checks. All provider requests are intercepted by test doubles. With Edge installed, run `node qa/reopen.mjs` to check automatic unlock, branch isolation and clearing across five browser launches using two disposable profiles.
 
 [Pyodide](https://pyodide.org/en/stable/usage/webworker.html) runs Python and SQLite in a dedicated Web Worker. Use a modern browser with WebAssembly, Web Crypto and Web Locks. Prefer a dedicated HTTPS origin, serve `.mjs` as JavaScript and `.wasm` as `application/wasm`. The runtime downloads on first use. Other tabs wait for the active tab to close to avoid overwriting local history. See the [runtime notices](./browser/NOTICE.txt).
