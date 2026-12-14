@@ -1,0 +1,1003 @@
+@media (min-width: 1500px) {
+  .agent-top {
+    min-height: 135px;
+  }
+  .gantt {
+    --row: 88px;
+    --item: 41px;
+    --offset: 31px;
+  }
+  .machines:has(> :nth-child(5)) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .machines:has(> :nth-child(4)) .machine-art {
+    width: 40%;
+  }
+  .machines:has(> :nth-child(4)) .machine {
+    padding-inline: 8px;
+    gap: 8px;
+  }
+  .machines:has(> :nth-child(4)) .machine-id {
+    gap: 5px;
+    font-size: 16px;
+  }
+  .machines:has(> :nth-child(4)) .machine-name {
+    font-size: 13px;
+  }
+  .board {
+    gap: 21px;
+  }
+}
+@media (max-width: 1499px) {
+  .machines:has(> :nth-child(4)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .machines:has(> :nth-child(4)) .machine {
+    padding-block: 5px;
+    min-height: 92px;
+  }
+  .machines:has(> :nth-child(4)) .machine-art {
+    width: 76px;
+  }
+}
+@media (max-width: 1320px) {
+  :root {
+    --edge: 24px;
+    --gap: 18px;
+    --nav: 64px;
+  }
+  main {
+    padding-top: 22px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 352px;
+  }
+  .machine {
+    padding-inline: 10px;
+    gap: 9px;
+    min-height: 110px;
+  }
+  .machine-art {
+    width: 37%;
+  }
+  .machine-id {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .messages {
+    padding: 16px;
+  }
+  .agent-top {
+    min-height: 107px;
+    padding: 20px;
+  }
+  .agent-top p {
+    font-size: 12px;
+  }
+  .composer-wrap {
+    padding: 8px 14px 12px;
+  }
+  .panel-head {
+    padding: 14px 16px;
+  }
+  .stats {
+    gap: 12px 7px;
+  }
+  .option {
+    padding: 14px;
+  }
+  .stats b {
+    font-size: 20px;
+  }
+  .option-heading {
+    gap: 6px;
+  }
+  .legend {
+    gap: 11px;
+    padding: 13px 15px;
+  }
+  .gantt {
+    --side: 99px;
+  }
+  .g-side,
+  .g-top > span {
+    padding-left: 15px;
+  }
+}
+@media (max-width: 1160px) {
+  :root {
+    --edge: 18px;
+    --gap: 14px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 327px;
+  }
+  .brand span,
+  .brand i,
+  .chart-help,
+  .legend .chart-help {
+    display: none;
+  }
+  .machine-body .detail {
+    font-size: 11px;
+  }
+  .machine .machine-name {
+    font-size: 13px;
+  }
+  .machine {
+    gap: 6px;
+    min-height: 102px;
+    padding-inline: 7px;
+  }
+  .machines {
+    gap: 9px;
+  }
+  .machines:has(> :nth-child(4)) .machine-art {
+    width: 32%;
+  }
+  .machine-id {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .machine-state {
+    font-size: 11px;
+  }
+  .panel-head {
+    padding: 12px 14px;
+  }
+  .gantt {
+    --side: 91px;
+    --row: 74px;
+  }
+  .g-side,
+  .g-top > span {
+    padding-left: 12px;
+  }
+  .timeline-tools {
+    gap: 8px;
+  }
+  .segment button {
+    min-width: 53px;
+    padding: 4px 7px;
+  }
+  .stats > span {
+    flex: 1 1 30%;
+  }
+  .valid {
+    font-size: 11px;
+  }
+  .option-heading b {
+    font-size: 14px;
+  }
+  .option-heading .badge {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .board {
+    gap: 14px;
+  }
+  th,
+  td {
+    padding-inline: 9px;
+  }
+  .messages {
+    padding-inline: 14px;
+  }
+  .preset {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+  .preset small {
+    font-size: 11px;
+  }
+  .agent-top {
+    padding-inline: 17px;
+    background-position:
+      113% center,
+      center,
+      center;
+  }
+  .archive {
+    gap: 9px;
+    padding: 12px;
+  }
+  .margin i {
+    width: 38px;
+  }
+}
+@media (min-width: 941px) and (max-height: 900px) {
+  main {
+    padding-block: 18px;
+  }
+  #assistant {
+    height: calc(100dvh - var(--nav) - 36px);
+    min-height: 550px;
+  }
+  .agent-top {
+    min-height: 95px;
+    padding-block: 15px;
+  }
+  .agent-top.compact {
+    min-height: 74px;
+  }
+  .messages {
+    padding-block: 14px;
+  }
+  .welcome {
+    gap: 14px;
+  }
+  .brief {
+    padding: 13px 14px;
+  }
+  .brief p {
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+  .assistant-kicker {
+    margin-bottom: 4px;
+  }
+  .preset {
+    margin-top: 5px;
+    min-height: 40px;
+    padding-block: 7px;
+  }
+  .run-prompt {
+    min-height: 34px;
+    margin-top: 10px;
+  }
+  .composer-wrap {
+    padding-top: 6px;
+    padding-bottom: 10px;
+  }
+  #composer {
+    padding: 10px 12px;
+  }
+  .composer-wrap > small {
+    margin-top: 6px;
+  }
+  .quick-questions button {
+    min-height: 28px;
+  }
+  .board {
+    gap: 14px;
+  }
+}
+@media (min-width: 941px) and (max-height: 790px) {
+  .quick-questions {
+    display: none;
+  }
+  .agent-top {
+    min-height: 78px;
+    padding-block: 12px;
+  }
+  .agent-top h2 {
+    font-size: 18px;
+  }
+  .agent-top p {
+    margin-top: 3px;
+  }
+  .welcome {
+    gap: 10px;
+  }
+  .messages {
+    padding-block: 11px;
+  }
+  .gantt {
+    --row: 69px;
+    --offset: 26px;
+    --item: 32px;
+  }
+  .machine {
+    min-height: 97px;
+    padding-block: 5px;
+  }
+  .machine-art {
+    max-width: 80px;
+  }
+  .brief {
+    padding: 10px 13px;
+  }
+  .preset {
+    min-height: 35px;
+    padding-block: 5px;
+  }
+  .composer-wrap > small {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 940px) {
+  :root {
+    --nav: 61px;
+    --edge: 20px;
+  }
+  .account {
+    gap: 5px;
+  }
+  .profile-pick {
+    max-width: 185px;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .bar {
+    gap: 16px;
+  }
+  .bar .brand {
+    gap: 6px;
+  }
+  .brand b {
+    font-size: 18px;
+  }
+  .workspace {
+    display: block;
+  }
+  .workspace[data-pane='chat'] #board,
+  .workspace[data-pane='plan'] #assistant {
+    display: none;
+  }
+  .mobile-tabs {
+    display: flex;
+    margin: 0 auto 15px;
+    width: 100%;
+    padding: 4px;
+    background: #e7edee;
+    position: sticky;
+    top: 5px;
+    z-index: 9;
+  }
+  .mobile-tabs button {
+    flex: 1;
+    min-height: 33px;
+    font-size: 14px;
+  }
+  main {
+    padding-block: 15px;
+  }
+  #assistant {
+    position: relative;
+    top: 0;
+    height: calc(100dvh - var(--nav) - 85px);
+    min-height: 470px;
+  }
+  .agent-top {
+    background-size:
+      195px auto,
+      cover,
+      cover;
+    background-position:
+      right center,
+      center,
+      center;
+    padding-left: 23px;
+  }
+  .agent-top p {
+    font-size: 13px;
+  }
+  .machine {
+    min-height: 102px;
+    gap: 12px;
+    padding-inline: 13px;
+  }
+  .machine-art {
+    width: 34%;
+  }
+  .machine-body .detail {
+    font-size: 12px;
+  }
+  .machine-state {
+    font-size: 12px;
+  }
+  .show-board {
+    display: flex;
+    margin-top: 14px;
+  }
+  .mobile-tabs {
+    box-shadow: 0 0 0 5px var(--bg, #f4f6f7);
+  }
+  .messages {
+    padding: 18px;
+  }
+  .record {
+    gap: 10px;
+  }
+  .archives {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .archive > svg {
+    display: none;
+  }
+}
+@media (max-width: 795px) {
+  :root {
+    --nav: 105px;
+    --edge: 16px;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 59px 45px;
+    gap: 0;
+  }
+  nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .brand span,
+  .brand i {
+    display: block;
+  }
+  .record-answer {
+    display: none;
+  }
+  .switcher {
+    max-width: 195px;
+  }
+  .machine {
+    padding: 10px;
+    gap: 9px;
+  }
+  .scene-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .connection-layout {
+    display: block;
+  }
+  .profile-list {
+    flex-direction: row;
+    border: 0;
+    padding: 0 0 15px;
+    overflow: auto;
+  }
+  .profile-list button {
+    flex: 0 0 170px;
+    min-width: 0;
+  }
+  .profile-list button.new-profile {
+    flex-basis: 110px;
+  }
+  .machine .machine-art {
+    width: 30%;
+  }
+  .agent-top {
+    min-height: 98px;
+  }
+  .option .valid {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 635px) {
+  .orders tr > :is(:nth-child(2), :nth-child(5)) {
+    display: none;
+  }
+  .orders tr > :first-child {
+    padding-left: 14px;
+  }
+  .orders tr > :last-child {
+    padding-right: 12px;
+    text-align: right;
+  }
+  .orders th,
+  .orders td {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .orders .badge {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  :root {
+    --edge: 12px;
+    --radius: 13px;
+  }
+  .brand span,
+  .brand i {
+    display: none;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .account .icon-button {
+    width: 30px;
+  }
+  .profile-pick {
+    max-width: 190px;
+    font-size: 12px;
+  }
+  .mobile-tabs {
+    margin-bottom: 12px;
+  }
+  .workspace {
+    min-width: 0;
+  }
+  .board-head {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .board-head > div {
+    gap: 9px;
+  }
+  .board-head .head-actions {
+    gap: 5px;
+  }
+  .board-head:has([data-act='verify']) .asof {
+    display: none;
+  }
+  .board-head:has([data-act='verify']) .switcher {
+    max-width: 102px;
+  }
+  .board-head:has([data-act='verify']) .switcher svg:first-child {
+    display: none;
+  }
+  .board-head .small-button {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .board-head .switcher {
+    max-width: 165px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  h2 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .asof {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .machines,
+  .machines:has(> :nth-child(4)) {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x proximity;
+    gap: 8px;
+    padding: 1px 0 4px;
+  }
+  .machines .machine,
+  .machines:has(> :nth-child(4)) .machine {
+    flex: 1 0 30%;
+    min-height: 104px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 4px 10px;
+    text-align: center;
+    scroll-snap-align: start;
+  }
+  .machines:has(> :nth-child(4)) .machine {
+    flex-basis: 112px;
+  }
+  .machines .machine .machine-art {
+    width: 72px;
+  }
+  .machine-body {
+    gap: 1px;
+    justify-items: center;
+  }
+  .machine-id {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .machine-state,
+  .machine-body .detail,
+  .machine .machine-name {
+    font-size: 11px;
+  }
+  .machine > .icon {
+    display: none;
+  }
+  .schedule .panel-head {
+    flex-wrap: wrap;
+  }
+  .timeline-tools {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .gantt {
+    --side: 80px;
+    --row: 72px;
+    --item: 32px;
+  }
+  .g-side,
+  .g-top > span {
+    padding-left: 10px;
+  }
+  .g-side small {
+    font-size: 11px;
+  }
+  .legend {
+    gap: 8px 11px;
+    padding: 12px;
+    font-size: 11px;
+  }
+  .legend span {
+    gap: 4px;
+  }
+  .comparisons {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .option {
+    padding: 12px 10px;
+  }
+  .option .valid,
+  .option-heading b > .icon {
+    display: none;
+  }
+  .option-heading .badge {
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+  .option-heading {
+    justify-content: space-between;
+  }
+  .stats {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .stats > span {
+    flex-basis: 43%;
+    font-size: 11px;
+    gap: 0;
+  }
+  .stats b {
+    font-size: 18px;
+  }
+  .stats small {
+    font-size: 10px;
+  }
+  .agent-top {
+    background-size:
+      46% auto,
+      cover,
+      cover;
+    background-position:
+      111% center,
+      center,
+      center;
+    padding-inline: 16px;
+  }
+  .agent-top h2 {
+    font-size: 18px;
+  }
+  .agent-top p {
+    font-size: 12px;
+  }
+  .messages {
+    padding: 14px;
+  }
+  .agent-top.compact {
+    min-height: 70px;
+    padding-block: 10px;
+  }
+  .user-bubble {
+    font-size: 13px;
+    padding: 9px 12px;
+    line-height: 1.65;
+  }
+  .turn-actions {
+    gap: 5px;
+  }
+  .turn-actions button {
+    gap: 3px;
+    padding: 7px 5px;
+  }
+  .answer {
+    font-size: 13.5px;
+    line-height: 1.68;
+  }
+  .show-board {
+    margin-top: 10px;
+  }
+  .composer-wrap {
+    padding: 5px 10px 9px;
+  }
+  .composer-wrap > small {
+    margin-top: 6px;
+  }
+  #composer {
+    padding: 10px 12px;
+  }
+  #assistant {
+    height: calc(100dvh - var(--nav) - 79px);
+  }
+  .welcome {
+    gap: 16px;
+  }
+  .dialog-body {
+    padding: 15px;
+  }
+  .dialog-heading {
+    padding: 12px 15px;
+  }
+  .profile-editor fieldset {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .profile-editor label {
+    min-width: 0;
+  }
+  .profile-editor input:not([type='checkbox']) {
+    width: 100%;
+    min-width: 0;
+  }
+  .profile-editor input[type='checkbox'] {
+    width: 17px;
+    flex: none;
+  }
+  .profile-editor .check-label {
+    min-height: 29px;
+  }
+  .plan-table.compared {
+    display: block;
+  }
+  .plan-table.compared thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .plan-table.compared tbody {
+    display: block;
+  }
+  .plan-table.compared tbody tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 5px 13px;
+    border-top: 1px solid var(--line);
+    padding: 12px 14px;
+  }
+  .plan-table.compared tbody tr td {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .plan-table.compared tbody tr td:nth-child(6) {
+    grid-column: 4;
+    grid-row: 1;
+    text-align: right;
+  }
+  .plan-table.compared tbody tr td:nth-child(6):not(:empty) {
+    color: var(--text);
+  }
+  .plan-table.compared tbody tr td:nth-child(4),
+  .plan-table.compared tbody tr td:nth-child(5) {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .plan-table.compared tbody tr td:nth-child(4)::before,
+  .plan-table.compared tbody tr td:nth-child(5)::before {
+    font-size: 12px;
+    min-width: 48px;
+    color: var(--muted);
+  }
+  .plan-table.compared tbody tr td:nth-child(4)::before {
+    content: '原计划';
+  }
+  .plan-table.compared tbody tr td:nth-child(5)::before {
+    content: '调整后';
+  }
+  .directory {
+    padding: 0 12px 8px;
+  }
+  .filters {
+    gap: 6px;
+    padding: 14px 0;
+  }
+  .filters .search {
+    flex-basis: 100%;
+  }
+  .filters select {
+    font-size: 12px;
+    min-width: 0;
+    flex: 1;
+    padding: 0 5px;
+  }
+  .archives,
+  .scene-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .archive small {
+    display: inline;
+    margin: 0 0 0 12px;
+  }
+  .archive {
+    padding: 10px;
+  }
+  .record {
+    padding: 14px 0;
+    gap: 8px;
+  }
+  .record > .icon {
+    display: none;
+  }
+  .record-info small {
+    font-size: 11px;
+  }
+  .machine-hero svg {
+    width: 95px;
+  }
+  .document > summary {
+    font-size: 13px;
+  }
+  .facts {
+    gap: 8px;
+  }
+  .kv b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 440px) {
+  nav button > .icon {
+    display: none;
+  }
+  nav button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .machine .detail {
+    display: none;
+  }
+  .machine .machine-state {
+    gap: 3px;
+  }
+  .machine-id {
+    gap: 4px;
+  }
+  .machine .machine-name {
+    font-size: 11px;
+  }
+  .machine .machine-state i {
+    width: 5px;
+    height: 5px;
+  }
+  .board-head:has([data-act='verify']) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .board-head:has([data-act='verify']) h1 {
+    font-size: 18px;
+  }
+  .board-head:has([data-act='verify']) .small-button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .board-head:has([data-act='verify']) .small-button svg {
+    display: none;
+  }
+  .profile-pick {
+    max-width: 172px;
+  }
+  .task-flow {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .schedule .panel-head {
+    padding-inline: 10px;
+  }
+  .gantt {
+    --side: 64px;
+  }
+  .g-side,
+  .g-top > span {
+    padding-left: 6px;
+  }
+  .g-side {
+    padding-right: 3px;
+  }
+  .g-side small {
+    font-size: 10px;
+  }
+  .timeline-tools {
+    gap: 2px;
+  }
+  .segment button {
+    min-width: 0;
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+  .zoom-actions i {
+    margin-inline: 2px;
+  }
+  .zoom-actions .icon-button {
+    width: 25px;
+  }
+  .board-head:has([data-act='verify']) .switcher {
+    max-width: 84px;
+  }
+  .pan-tools span {
+    display: none;
+  }
+  .orders td,
+  .orders th {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  .orders tr > :first-child {
+    padding-left: 8px;
+  }
+  .orders tr > :last-child {
+    padding-right: 8px;
+  }
+  .orders .urgent-flag {
+    margin-left: 0;
+  }
+  .option {
+    padding-inline: 7px;
+  }
+  .stats b {
+    font-size: 16px;
+  }
+  .stats > span {
+    font-size: 10px;
+  }
+  .option-heading b {
+    font-size: 13px;
+  }
+  .option-heading {
+    gap: 3px;
+  }
+  .preset small {
+    font-size: 10px;
+  }
+}
+@media (min-width: 941px) and (min-height: 747px) and (max-height: 790px) {
+  .quick-questions {
+    display: block;
+  }
+  .quick-questions button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 941px) and (min-height: 901px) and (max-height: 965px) {
+  .welcome {
+    gap: 16px;
+  }
+  .messages {
+    padding-block: 15px;
+  }
+  .preset {
+    min-height: 40px;
+  }
+}
+@media (max-width: 940px) and (max-height: 610px) {
+  #assistant {
+    height: auto;
+    min-height: 0;
+  }
+  .messages {
+    min-height: 270px;
+    max-height: 62dvh;
+  }
+  .agent-top,
+  .agent-top.compact {
+    min-height: 66px;
+    padding-block: 10px;
+  }
+  .composer-wrap {
+    position: sticky;
+    bottom: 0;
+  }
+}

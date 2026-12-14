@@ -1,0 +1,17 @@
+{
+  "name": "dispatch-studio-browser-tests",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node execution.mjs && node walkthrough.mjs",
+    "test:simulation": "node consistency.mjs && node playback.mjs",
+    "test:visual": "node display.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

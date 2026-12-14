@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 128">
+<defs>
+<linearGradient id="edge"><stop stop-color="#85f5c6"/><stop offset="1" stop-color="#16ac95"/></linearGradient>
+<linearGradient id="glass" x2=".15" y2="1"><stop stop-color="#79edcf" stop-opacity=".38"/><stop offset="1" stop-color="#55f1ba" stop-opacity=".06"/></linearGradient>
+<linearGradient id="plane" x2=".78" y2=".45"><stop stop-color="#8affa1" stop-opacity=".07"/><stop offset="1" stop-color="#b8ffdf" stop-opacity=".33"/></linearGradient>
+<pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse"><path d="m0 0 40 20M0 20 40 0" stroke="#73e4c4" fill="none" stroke-width=".6" opacity=".32"/></pattern>
+<radialGradient id="glow"><stop stop-color="#64f5b8" stop-opacity=".52"/><stop offset="1" stop-color="#50efc7" stop-opacity="0"/></radialGradient>
+<g id="slab" stroke-linejoin="round">
+<path fill="#107d70" stroke="#62dbbb" stroke-width=".72" d="M-51 0v5l51 25 51-25V0L0 25Z"/>
+<path fill="#2c9d85" d="M-50.5 1v3.7l50 24.6v-4z"/>
+<path fill="url(#glass)" stroke="#86f6ce" stroke-width=".85" d="M-51 0 0-25 51 0 0 25Z"/>
+</g>
+<g id="point"><circle r="7" fill="url(#glow)"/><circle r="2.2" fill="#a5ffda"/></g>
+<g id="block"><path d="m0 0 7-3.5 19 9.5-7 3.5Z" fill="#dafff0"/><path d="M0 0v4l19 9.5v-4Z" fill="url(#edge)"/><path d="M26 6v4l-7 3.5v-4Z" fill="#49c3a4"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h208v128H0z"/>
+<ellipse cx="117" cy="67" rx="77" ry="60" fill="url(#glow)"/>
+<g stroke="#6ddbbe" fill="none" stroke-width=".9" opacity=".75">
+<path d="m12 78 20 10 42-21m-37 39 43-21 56 28 53-27M54 36 31 24M157 69l28-14 23 11M20 48l28 14 43-22M167 39l23-12v-13"/>
+<path d="M99 10v19m68 54v21m-115-23v19M71 26v25m66 43v25" stroke-dasharray="2 3"/>
+</g>
+<use href="#point" x="32" y="88"/><use href="#point" x="31" y="24"/><use href="#point" x="190" y="14"/><use href="#point" x="189" y="86"/><use href="#point" x="20" y="48"/>
+<g transform="translate(113 73)">
+<use href="#slab" opacity=".52" y="10"/><use href="#slab" opacity=".8" y="-2"/>
+<g transform="translate(0 -24)">
+<path fill="#0a514c" opacity=".82" d="M-51 0 0-25 51 0 0 25Z"/>
+<use href="#slab"/>
+<path fill="url(#plane)" d="M-51 0 0-25 51 0 0 25Z"/>
+<g fill="none" stroke="#8affce" stroke-opacity=".48" stroke-width=".7"><path d="m-34 0 34-17 34 17-34 17Z"/><path d="m-27 4 34-17m-24 21 34-17m-25 21 34-17"/></g>
+<use href="#block" x="-30" y="-9"/>
+<use href="#block" x="-8" y="-10"/>
+<use href="#block" x="2" y="1"/>
+<path fill="#ffc27b" d="m4-15 7-3.5 13 6.5-7 3.5Z"/><path fill="#eea158" d="M4-15v4l13 6.5v-4Z"/><path d="m17-8.5 7-3.5v4l-7 3.5Z" fill="#dc7840"/>
+</g>
+<path d="M-51-24v34M0 1v34M51-24v34" stroke="#99ffce" stroke-dasharray="2 2" stroke-width=".8"/>
+</g></svg>

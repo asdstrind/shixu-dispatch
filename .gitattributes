@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.sqlite3 binary
+*.cmd text eol=crlf
+doc/** -text
+*.tsv text eol=lf
+*.db binary
+*.xlsx binary

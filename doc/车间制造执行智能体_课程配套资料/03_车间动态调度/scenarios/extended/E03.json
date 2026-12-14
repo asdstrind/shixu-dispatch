@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scenario_id": "E03",
+  "scenario_name": "车削故障向钻检传播",
+  "scenario_type": "extended",
+  "dataset_id": "EXT_B",
+  "description": "M04在10:00至11:00故障。其余设备的初始计划和状态不变，调整时需复核跨设备后序。",
+  "user_instruction": "请分析定位轴车削延误如何影响后续钻孔和检验，比较两种局部调度策略。",
+  "simulation_time": 600,
+  "task_scope": {
+    "order_ids": [
+      "JB01",
+      "JB02",
+      "JB03"
+    ],
+    "task_ids": [
+      "B01T1",
+      "B01T2",
+      "B01T3",
+      "B02T1",
+      "B02T2",
+      "B02T3",
+      "B03T1",
+      "B03T2",
+      "B03T3"
+    ],
+    "equipment_ids": [
+      "M04",
+      "M05",
+      "M06",
+      "M08"
+    ]
+  },
+  "state_changes": [
+    {
+      "operation": "update",
+      "table": "equipment_events",
+      "key": {
+        "dataset_id": "EXT_B",
+        "event_id": "EV-B-01"
+      },
+      "values": {
+        "expected_recovery_min": 660
+      }
+    }
+  ],
+  "evaluation_objectives": [
+    "先满足设备能力、工序依赖、故障与占用约束，并保护已完成及在制任务。",
+    "优先保障紧急任务与交期，其次减少设备变更，再减少开始时间总偏移。",
+    "比较右移与允许的设备替代，解释局部调整范围和无法按期的具体原因。"
+  ],
+  "output_requirements": [
+    "调整前后完整计划对照及任务状态，包含所有范围内任务。",
+    "异常事件、直接受影响任务与后续影响传播说明。",
+    "策略、引用规则编号、延期订单数、总延期分钟数、设备变更数、任务变更数及开始时间绝对偏移量。",
+    "能力、冲突、时长、依赖、原计划保护检查结果；计划可行性与交期达成分别说明。",
+    "调整前后计划表、甘特图、结构化JSON及延期原因",
+    "保留知识检索与工具调用记录，列出引用的规则编号"
+  ]
+}

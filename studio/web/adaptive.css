@@ -1,0 +1,1266 @@
+/* A workcell has its own space budget independent of the viewport. */
+.ex-station {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.ex-station .ex-workcell {
+  flex: 1;
+  min-height: 110px;
+}
+.ex-art {
+  width: 51%;
+  height: auto;
+  max-width: 120px;
+  aspect-ratio: 180/162;
+}
+.ex-art .equipment {
+  width: 100%;
+  height: auto;
+  transform: none;
+  filter: drop-shadow(2px 5px 4px #06142080);
+}
+.ex-art .ex-pad {
+  width: 112%;
+  height: auto;
+  bottom: -3%;
+  max-height: none;
+}
+.ex-station-readout {
+  max-width: 54%;
+  flex-shrink: 0;
+}
+.ex-station-readout strong:has(+ small) {
+  font-variant-numeric: tabular-nums;
+}
+.ex-station-readout strong.long {
+  font-size: 16px;
+  white-space: normal;
+}
+.ex-station-readout small {
+  white-space: normal;
+}
+.ex-station .ex-role {
+  font-style: normal;
+}
+.ex-station-label small {
+  font-size: 11.5px;
+}
+.ex-stage {
+  container-type: inline-size;
+}
+.ex-cells:has(> :nth-child(4)) .ex-station {
+  padding: 12px 11px;
+}
+.ex-cells:has(> :nth-child(4)) .ex-workcell {
+  min-height: 96px;
+}
+.ex-cells:has(> :nth-child(4)) .ex-art {
+  max-width: 102px;
+}
+.ex-station-readout strong {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.ex-station-readout span {
+  font-size: 13px;
+}
+@container (max-width:180px) {
+  .ex-station .ex-role {
+    display: none;
+  }
+  .ex-station .ex-station-label {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .ex-station .ex-station-label small {
+    order: 2;
+    width: 100%;
+    font-size: 11px;
+  }
+  .ex-station .ex-station-label em {
+    font-size: 11px;
+  }
+  .ex-station .ex-art {
+    width: 55%;
+  }
+  .ex-station .ex-station-readout strong {
+    font-size: 17px;
+  }
+  .ex-station .ex-station-readout span {
+    font-size: 12px;
+  }
+  .ex-station .ex-station-readout strong.long {
+    font-size: 13px;
+  }
+  .ex-station-readout small {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+}
+@container (max-width:138px) {
+  .ex-station .ex-art {
+    width: 50%;
+  }
+  .ex-station .ex-station-readout strong {
+    font-size: 15px;
+  }
+  .ex-station .ex-station-readout small {
+    font-size: 10px;
+  }
+}
+.xl-fill {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+.xl-block {
+  font-variant-numeric: tabular-nums;
+}
+.xl-block.pending.moved {
+  color: #144b7f;
+  background: #dceafb;
+  border-color: #b9d5ef;
+}
+.xl-block.moved:not(.running, .blocked, .completed) {
+  box-shadow: inset 3px 0 #249782;
+}
+.xl-block.moved.focused:not(.running, .blocked, .completed) {
+  box-shadow: none;
+}
+.xl-block span {
+  overflow: hidden;
+}
+.xl-block small {
+  font-size: 11px;
+}
+.xl-tick.occluded i {
+  display: none;
+}
+.xl-deadline.near span {
+  transform: translateX(-100%);
+}
+.xl-needle.end b {
+  transform: translateX(-100%);
+}
+.xl-lane .xl-hold {
+  line-height: 1;
+}
+.xl-foot {
+  font-size: 11.5px;
+}
+.ex-time b {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.ex-time b.long {
+  font-size: 15px;
+  max-width: 92px;
+  white-space: normal;
+}
+.xl-line .xl-label small {
+  font-size: 11.5px;
+}
+.entry-rail {
+  position: relative;
+}
+.execution-entry .entry-rail i,
+.execution-entry .entry-rail b {
+  position: absolute;
+}
+.execution-entry .entry-rail b {
+  width: 2px;
+  background: #73d9c1;
+}
+.execution-entry .entry-rail .entry-fault {
+  background: #e7a666;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0.82;
+}
+.ex-branch-caption {
+  margin: -3px 0;
+  padding: 5px 10px;
+}
+.xp-when {
+  gap: 14px;
+}
+.xp-focus .xp-select {
+  gap: 7px;
+}
+.xp-when button {
+  min-height: 23px;
+}
+.ex-head-buttons .ex-tool:hover {
+  color: #0a6558;
+}
+.ex-plan-name {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.xp-scroll {
+  scrollbar-width: thin;
+}
+#ex-question {
+  resize: none;
+}
+.xp-head button:hover {
+  text-decoration: none;
+}
+.ex-transport .ex-events-pause {
+  min-height: 28px;
+}
+@media (min-width: 941px) and (max-width: 1200px) {
+  .execution {
+    grid-template-columns: minmax(0, 1fr) 326px;
+    gap: 12px;
+    --axis-label: 91px;
+  }
+  .execution .ex-head {
+    gap: 6px;
+  }
+  .ex-head h1 {
+    font-size: 19px;
+  }
+  .ex-ident {
+    gap: 7px;
+  }
+  .ex-ident > .ex-back {
+    font-size: 11px;
+  }
+  .ex-head-buttons {
+    gap: 4px;
+  }
+  .ex-head-buttons .small-button {
+    padding: 4px 6px;
+  }
+  .execution .ex-transport {
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .execution .ex-cells:has(> :nth-child(4)) .ex-station {
+    padding: 10px 7px;
+  }
+  .execution .ex-station {
+    padding: 10px;
+  }
+  .ex-rail-extra {
+    gap: 8px;
+  }
+  .ex-track button {
+    padding-inline: 8px;
+  }
+  .ex-track button:has(+ [data-id='trial']) .icon,
+  .ex-track:has([data-id='trial']) button:not([aria-pressed='true']) .icon {
+    display: none;
+  }
+  .ex-track button span {
+    max-width: 94px;
+  }
+  .ex-time b {
+    font-size: 20px;
+  }
+  .ex-moves {
+    gap: 2px;
+  }
+  .ex-moves .ex-toggle {
+    width: 30px;
+    height: 30px;
+  }
+  .ex-transport .ex-events-pause {
+    font-size: 10.5px;
+  }
+  .ex-transport .ex-clock-scale {
+    margin-inline: 0;
+  }
+  .ex-transport .ex-clock-scale > span,
+  .ex-transport .ex-clock-scale button {
+    font-size: 10px;
+  }
+  .ex-transport .ex-clock-scale button .icon {
+    display: none;
+  }
+  .xl-toolbar {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .xl-toolbar .segment button {
+    padding-inline: 8px;
+  }
+  .xl-compare select {
+    max-width: 92px;
+  }
+  .xl-zoom {
+    padding-left: 4px;
+  }
+  .xl-label {
+    padding-left: 9px;
+  }
+  .xl-legend {
+    gap: 7px;
+  }
+  .xl-foot {
+    gap: 5px;
+    padding-inline: 9px;
+    font-size: 10.5px;
+  }
+  .ex-kpis,
+  .ex-go-delta {
+    gap: 9px;
+    font-size: 11.5px;
+  }
+  .ex-watch {
+    font-size: 11px;
+  }
+  .xd-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .xp-scroll,
+  .xp-bottom {
+    padding-inline: 12px;
+  }
+  .xp-chips {
+    gap: 4px;
+  }
+  .xp-chips .text-button {
+    font-size: 11px;
+  }
+  .ex-route {
+    gap: 8px;
+  }
+  .ex-chain {
+    gap: 3px;
+  }
+  .ex-chain button {
+    padding: 4px 6px;
+  }
+  .ex-route small {
+    font-size: 10.5px;
+  }
+  .xp-form-head small {
+    font-size: 10px;
+  }
+  .ex-time-field select {
+    max-width: 49%;
+  }
+  .xp-select {
+    gap: 5px;
+  }
+  .ex-delivery {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 941px) and (max-height: 850px) {
+  main:has(.execution) {
+    padding-block: 11px 17px;
+  }
+  .execution .board {
+    gap: 8px;
+  }
+  .execution {
+    --row: 62px;
+  }
+  .execution .ex-head {
+    min-height: 31px;
+  }
+  .ex-track-rail {
+    padding-block: 4px;
+  }
+  .ex-track button {
+    min-height: 29px;
+    padding-block: 4px;
+  }
+  .ex-stage .ex-transport {
+    padding-block: 8px;
+  }
+  .ex-station {
+    padding-block: 10px;
+  }
+  .ex-cells:has(> :nth-child(4)) .ex-station {
+    padding-block: 9px;
+  }
+  .ex-station .ex-workcell {
+    min-height: 85px;
+  }
+  .ex-cells:has(> :nth-child(4)) .ex-workcell {
+    min-height: 75px;
+  }
+  .ex-stage .ex-cells .ex-art {
+    max-width: 96px;
+  }
+  .ex-stage .ex-cells:has(> :nth-child(4)) .ex-art {
+    max-width: 85px;
+  }
+  .ex-summary {
+    min-height: 33px;
+    padding-block: 5px;
+  }
+  .xl-toolbar {
+    padding: 6px 12px;
+  }
+  .xl-toolbar .segment button {
+    padding-block: 4px;
+  }
+  .xl-compare select {
+    height: 30px;
+  }
+  .xl-chart {
+    --clock: 30px;
+  }
+  .xl-needle b,
+  .xl-deadline span {
+    top: 4px;
+  }
+  .xl-needle:before,
+  .xl-deadline:after {
+    top: 24px;
+  }
+  .xl-foot {
+    min-height: 31px;
+    padding-block: 4px;
+  }
+  .ex-kpis {
+    min-height: 41px;
+  }
+  .execution #assistant {
+    height: calc(100dvh - var(--nav) - 22px);
+  }
+  .xp-head {
+    padding: 11px 15px;
+  }
+  .xp-head > div + div {
+    margin-top: 2px;
+  }
+  .xp-tabs button {
+    padding-block: 9px 7px;
+  }
+  .xp-focus,
+  .xp-form,
+  .xp-log {
+    padding-block: 10px;
+  }
+  .xp-reservation {
+    margin-top: 5px;
+  }
+  .xp-guide {
+    margin: 7px 0 4px;
+    padding: 8px 10px;
+  }
+  .xp-fields {
+    margin-top: 7px;
+  }
+  .xp-adjust {
+    margin: 6px 0 9px;
+  }
+  .xp-bottom {
+    padding-block: 7px 9px;
+  }
+  .xp-chips {
+    margin-bottom: 7px;
+  }
+  #ex-question-form {
+    padding: 7px 9px;
+  }
+  #ex-question-form #ex-question {
+    min-height: 25px;
+    height: 31px;
+  }
+}
+@media (min-width: 941px) and (min-height: 851px) {
+  .execution .board:has(.ex-station:nth-child(4)) {
+    --row: 64px;
+  }
+}
+@media (min-width: 941px) {
+  .execution .board:has(.ex-station:nth-child(4)) .ex-workcell {
+    min-height: min(9vw, 90px);
+  }
+  .execution .board:has(.ex-station:nth-child(4)) .xl-shadow {
+    top: calc(var(--row) * 0.239);
+    height: calc(var(--row) * 0.205);
+  }
+}
+@media (max-width: 940px) {
+  .execution {
+    --row: 66px;
+    --axis-label: 95px;
+  }
+  .execution #assistant {
+    top: 0;
+    height: calc(100dvh - 193px);
+    min-height: 474px;
+  }
+  .ex-head {
+    row-gap: 7px;
+  }
+  .ex-station {
+    padding-inline: 10px;
+  }
+  .ex-transport {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .xl-toolbar {
+    gap: 8px;
+  }
+  .ex-head-buttons [data-ex='wide'] {
+    display: none;
+  }
+  .ex-track-rail {
+    padding: 5px;
+  }
+  .ex-mobile {
+    top: 3px;
+  }
+}
+@media (max-width: 750px) {
+  .execution .board {
+    gap: 9px;
+  }
+  .execution .ex-head {
+    gap: 7px;
+  }
+  .ex-head h1 {
+    font-size: 18px;
+  }
+  .ex-ident {
+    gap: 8px;
+  }
+  .ex-head-buttons {
+    gap: 5px;
+  }
+  .ex-head-buttons .small-button {
+    padding: 5px 9px;
+  }
+  .ex-head-buttons .ex-tool {
+    width: 29px;
+  }
+  .ex-track-rail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .ex-track {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    overflow: visible;
+  }
+  .ex-track button {
+    padding: 5px 8px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .ex-track button:not([aria-pressed='true']) .icon {
+    display: none;
+  }
+  .ex-track button small {
+    padding-inline: 3px;
+  }
+  .ex-rail-extra {
+    padding: 3px 6px 1px;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  .ex-rail-extra .text-button {
+    margin-left: auto;
+    min-height: 27px;
+  }
+  .ex-transport {
+    grid-template-columns: 1fr auto;
+    gap: 4px 9px;
+    padding: 10px 12px 8px;
+  }
+  .ex-clock-scale {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin-inline: 1px;
+  }
+  .ex-time {
+    gap: 3px;
+  }
+  .ex-time b {
+    font-size: 20px;
+  }
+  .ex-moves {
+    gap: 3px;
+  }
+  .ex-events-pause {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    min-height: 22px;
+  }
+  .ex-stage {
+    position: relative;
+  }
+  .ex-transport .ex-clock-scale > span {
+    position: relative;
+    font-size: 10px;
+  }
+  .ex-cells {
+    grid-template-columns: repeat(var(--bay-count), minmax(112px, 1fr));
+  }
+  .ex-cells .ex-station,
+  .ex-cells:has(> :nth-child(4)) .ex-station {
+    padding: 10px 8px;
+  }
+  .ex-summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 9px 12px;
+  }
+  .ex-counts {
+    justify-content: space-between;
+  }
+  .ex-latest {
+    font-size: 11.5px;
+  }
+  .ex-latest .icon:last-child {
+    margin-left: auto;
+  }
+  .xl-toolbar {
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 7px;
+  }
+  .xl-toolbar .segment {
+    width: 100%;
+    justify-content: space-between;
+    margin: auto;
+  }
+  .xl-toolbar .segment button {
+    flex: 1;
+    padding: 6px 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .xl-compare {
+    margin-left: 3px;
+  }
+  .xl-compare select {
+    max-width: 115px;
+    height: 32px;
+  }
+  .xl-zoom {
+    margin-left: auto;
+  }
+  .xl-foot {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .xl-foot .xl-help {
+    display: none;
+  }
+  .xl-foot .ex-tool {
+    margin-left: auto;
+  }
+  .xl-legend {
+    gap: 8px;
+    font-size: 10.5px;
+  }
+  .xl-legend i {
+    width: 10px;
+  }
+  .ex-watch,
+  .ex-go-delta {
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .ex-go-delta {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .ex-kpis {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .ex-go-delta b {
+    font-size: 12px;
+  }
+  .ex-go-delta strong {
+    font-size: 14px;
+  }
+  .ex-route {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .ex-route .ex-chain {
+    grid-row: 2;
+    grid-column: 1/-1;
+    gap: 4px;
+  }
+  .ex-route .ex-chain button {
+    padding: 4px 7px;
+  }
+  .ex-order-focus,
+  .ex-order-margin {
+    max-width: 100%;
+  }
+  .xd-row {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+  .xd-row > :nth-child(4),
+  .xd-row > :nth-child(5) {
+    display: none;
+  }
+  .xd-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 10px;
+  }
+  .xl-frame {
+    grid-template-columns: 66px 1fr;
+  }
+  .xl-log {
+    padding-inline: 6px;
+  }
+  .execution-entry {
+    padding: 7px 10px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .execution-entry .entry-launch > span,
+  .execution-entry .entry-rail {
+    display: none;
+  }
+  .execution-entry .entry-launch {
+    gap: 6px;
+  }
+  .execution-entry .entry-launch b {
+    font-size: 13px;
+  }
+  .execution-entry .small-button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .execution-entry .text-button {
+    font-size: 11px;
+  }
+  .lab-history-actions {
+    gap: 5px;
+  }
+  .lab-history-actions .small-button {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .lab-dialog .dialog-body {
+    padding: 15px;
+  }
+  .lab-dialog .xc-fault {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sim-foot,
+  .study-footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+@media (max-width: 545px) {
+  .execution {
+    --axis-label: 76px;
+  }
+  .ex-back {
+    font-size: 12px;
+  }
+  .ex-head-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ex-head-buttons .small-button {
+    flex: 1;
+  }
+  .ex-track:has(> button:nth-child(3)) button {
+    flex: 1;
+    justify-content: center;
+  }
+  .ex-track-rail:has(.ex-track button:nth-child(3)) .ex-track button {
+    padding-inline: 5px;
+  }
+  .ex-track .icon {
+    display: none;
+  }
+  .ex-head-buttons .ex-tool {
+    width: 34px;
+  }
+  .ex-transport .ex-time b {
+    letter-spacing: 0;
+  }
+  .ex-moves .ex-tool {
+    width: 26px;
+  }
+  .ex-transport .ex-events-pause {
+    position: absolute;
+    top: 100px;
+    right: 13px;
+    z-index: 2;
+    min-height: 21px;
+  }
+  .ex-clock-scale > span {
+    padding: 0;
+  }
+  .ex-transport {
+    padding-bottom: 33px;
+  }
+  .ex-cells {
+    grid-template-columns: repeat(var(--bay-count), minmax(103px, 1fr));
+  }
+  .ex-station .ex-workcell {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0 7px;
+  }
+  .ex-station .ex-art {
+    width: 75px;
+    max-width: 87%;
+  }
+  .ex-station .ex-station-readout {
+    text-align: center;
+    max-width: 100%;
+    gap: 2px;
+  }
+  .ex-station .ex-station-readout strong {
+    font-size: 17px;
+  }
+  .ex-station-label b {
+    font-size: 13px;
+  }
+  .ex-station .ex-station-label em {
+    font-size: 10.5px;
+  }
+  .ex-station .ex-station-label small {
+    font-size: 10.5px;
+  }
+  .xl-label {
+    padding-left: 7px;
+  }
+  .xl-label b {
+    font-size: 12px;
+  }
+  .xl-line .xl-label small {
+    font-size: 10px;
+  }
+  .xl-legend {
+    gap: 5px;
+  }
+  .xl-legend span {
+    gap: 3px;
+  }
+  .execution .xp-scroll {
+    padding-inline: 12px;
+  }
+  .execution .xp-bottom {
+    padding: 8px;
+  }
+  .ex-mobile .icon {
+    display: none;
+  }
+  .xp-when {
+    gap: 7px;
+  }
+}
+@media (max-width: 375px) {
+  .execution-entry .text-button {
+    display: none;
+  }
+  .ex-moves .ex-tool {
+    width: 23px;
+  }
+  .ex-moves {
+    gap: 2px;
+  }
+  .ex-transport {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .ex-transport .ex-toggle {
+    width: 32px;
+    height: 32px;
+  }
+  .ex-head-buttons .small-button {
+    padding-inline: 7px;
+  }
+  .ex-kpis {
+    gap: 5px;
+  }
+  .xp-chips {
+    gap: 4px;
+  }
+  .xp-chips .text-button {
+    font-size: 10.5px;
+  }
+  .xl-foot .ex-tool {
+    display: none;
+  }
+  .xp-when {
+    font-size: 10.5px;
+    gap: 6px;
+  }
+  .ex-time-field select {
+    padding: 4px;
+  }
+  .xp-head {
+    padding: 12px;
+  }
+  .xp-head h2 {
+    font-size: 16px;
+  }
+}
+.execution-entry .entry-note {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #bcd3dc;
+  padding-left: 15px;
+  border-left: 1px solid #ffffff32;
+  white-space: nowrap;
+}
+.ex-branch-caption > div {
+  display: flex;
+  gap: 12px;
+}
+.ex-branch-caption [data-ex='toggle-branch'] {
+  font-weight: 600;
+}
+.ex-stage .ex-station-readout .ex-role {
+  font-size: 11px;
+}
+.xl-block.queued {
+  color: #765213;
+  background: repeating-linear-gradient(-50deg, #fff6df 0px 5px, #ffefc7 5px 10px);
+  border: 1px solid #e6c283;
+}
+.xl-block.queued.focused {
+  outline-color: #c68d28;
+}
+.xl-block .xl-fill {
+  width: 0;
+}
+.xl-block .xl-fill ~ span,
+.xl-block .xl-fill ~ small,
+.xl-block .xl-fill ~ em {
+  flex: none;
+}
+.xl-block.moved:not(.running, .blocked, .completed) {
+  border-left: 3px solid #168772;
+  box-shadow: none;
+}
+.xl-legend .queued i {
+  background: repeating-linear-gradient(-50deg, #fff6df 0px 3px, #ffedc3 3px 6px);
+  border: 1px solid #e7c886;
+}
+.xl-foot .xl-legend {
+  gap: 10px;
+}
+.xp-status.queued {
+  background: #fff5dd;
+  color: #885b0c;
+}
+.xp-option > div small {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.xp-option .xp-consequence {
+  font-weight: 570;
+  color: #8d411e;
+}
+.xp-option.ok {
+  padding: 8px 9px;
+}
+.xp-option.ok details {
+  font-size: 11.5px;
+  margin: 3px 0;
+}
+.xp-option.ok div {
+  gap: 4px;
+}
+.xp-option.ok p {
+  font-size: 11.5px;
+}
+.xp-option.ok .xp-resultline {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xp-checking .xp-instruct {
+  display: none;
+}
+.xp-scroll:has(.xp-checked) + .xp-bottom #ex-question-form {
+  display: none;
+}
+.xp-checked {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+.xp-checked button {
+  color: var(--green);
+}
+.xp-turn .xp-diffs {
+  font-size: 12px;
+  color: var(--green);
+}
+.xp-turn .xp-diffs p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.xl-request {
+  position: absolute;
+  bottom: calc(var(--row) * 0.105);
+  height: calc(var(--row) * 0.444);
+  z-index: 4;
+  pointer-events: none;
+  outline: 2px dashed #6c52be;
+  outline-offset: 1px;
+  background: #af95ed42;
+  border-radius: 5px;
+}
+.xl-request i {
+  color: white;
+  background: #674bb3;
+  border-radius: 4px;
+  padding: 2px 6px;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.xl-request.bad {
+  outline-color: #bd4b12;
+  background: #e2793224;
+}
+.xl-request.bad i {
+  background: #b44413;
+}
+.xl-request.end i {
+  left: auto;
+  right: 0;
+}
+.xv-forecast {
+  background: white;
+  border-top: 1px solid #d3e3ea;
+  padding: 0 15px;
+}
+.xv-forecast .ex-kpis,
+.xv-forecast .ex-go-delta {
+  color: #1a3345;
+}
+.xv-forecast .ex-go-delta {
+  flex-wrap: wrap;
+}
+.xv-forecast .ex-go-delta em {
+  background: #eff5f7;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  max-width: 228px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xv-forecast .ex-go-delta em.safe {
+  background: #e3f7ee;
+}
+.xv-forecast .ex-go-delta em.late {
+  background: #fff2e9;
+}
+.xv-forecast .ex-watch {
+  flex: none;
+}
+.xv-forecast .ex-watch.tight {
+  color: #8a4c00;
+}
+.xv-impact,
+.xv-impact-button,
+.xv-route,
+.xv-route button {
+  display: flex;
+  align-items: center;
+}
+.xv-impact {
+  justify-content: space-between;
+  gap: 11px;
+  padding: 9px 0 10px;
+  border-top: 1px solid #e8eff3;
+  color: #405e70;
+  font-size: 12px;
+  min-width: 0;
+}
+.xv-impact-button {
+  flex-shrink: 0;
+  gap: 5px;
+  color: #14685e;
+  font-weight: 600;
+}
+.xv-route {
+  overflow: auto;
+  white-space: nowrap;
+  gap: 4px;
+  scrollbar-width: thin;
+}
+.xv-route button {
+  padding: 3px 5px;
+  color: #1c5261;
+  border-radius: 4px;
+  gap: 4px;
+  line-height: 1.35;
+  font-size: 11.5px;
+}
+.xv-route button:hover {
+  background: #e1f3ed;
+}
+.xv-route .icon {
+  color: #9eb5c2;
+}
+.xv-route .highlight {
+  background: #ecf5f8;
+}
+.xv-route .congested {
+  background: #fff2dd;
+  color: #914909;
+}
+.xv-route .recovered {
+  background: #e3f6ef;
+  color: #126756;
+}
+.xv-route small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.xv-route .active {
+  box-shadow: inset 0 0 0 1px #598b98;
+}
+.xv-impact .xv-route > span {
+  font-size: 12px;
+}
+.xv-impact .xv-route > span:first-child {
+  color: #6b8090;
+  margin-right: 5px;
+}
+.ex-stage .ex-forecast {
+  border: none;
+}
+.ex-stage {
+  border-radius: 12px 12px 0 0;
+}
+.ex-stage + .xv-forecast {
+  margin-top: -11px;
+  border-radius: 0 0 10px 10px;
+  border: 1px solid var(--ex-border);
+  border-top: none;
+  box-shadow: 0 3px 8px #0f344205;
+}
+.ex-kpis .ex-go-delta strong {
+  font-weight: 650;
+}
+.ex-kpis .ex-go-delta:focus-visible {
+  outline-offset: 3px;
+}
+.xp-form-head .ex-editing {
+  color: #037b69;
+}
+.ex-stage .ex-station-readout small {
+  font-size: 11px;
+}
+.xl-route-focus .xl-block:not(.in-route) {
+  opacity: 0.48;
+}
+.xl-route-focus .xl-block.focused {
+  opacity: 1;
+}
+@media (min-width: 941px) and (max-height: 850px) {
+  .ex-stage + .xv-forecast {
+    margin-top: -8px;
+  }
+  .xv-forecast .ex-kpis {
+    min-height: 38px;
+    padding-block: 4px;
+  }
+  .xv-impact {
+    padding-block: 6px;
+  }
+  .xl-foot .xl-help {
+    display: none;
+  }
+  .xl-foot .ex-tool {
+    margin-left: auto;
+  }
+}
+@media (max-width: 1200px) {
+  .ex-kpis .ex-go-delta em {
+    max-width: 148px;
+  }
+  .xl-foot .xl-legend {
+    gap: 8px;
+  }
+  .xl-foot .xl-help {
+    display: none;
+  }
+  .xl-foot .ex-tool {
+    margin-left: auto;
+  }
+}
+@media (max-width: 750px) {
+  .execution-entry .entry-note {
+    display: none;
+  }
+  .ex-stage + .xv-forecast {
+    margin-top: -9px;
+    padding-inline: 11px;
+  }
+  .xl-foot .xl-legend {
+    gap: 6px;
+  }
+  .xv-impact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+  .xv-route {
+    max-width: 100%;
+    padding-bottom: 3px;
+  }
+  .xv-impact-button {
+    justify-content: flex-end;
+  }
+  .xv-forecast .ex-kpis {
+    gap: 3px;
+  }
+  .xv-forecast .ex-go-delta em {
+    padding: 2px 3px;
+    max-width: 170px;
+  }
+  .ex-branch-caption {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ex-branch-caption > div {
+    margin-left: auto;
+  }
+  .xv-forecast .ex-watch {
+    max-width: 100%;
+  }
+  .xp-when,
+  .xp-chips {
+    gap: 4px;
+  }
+}
+@media (max-width: 450px) {
+  .xl-toolbar .segment button {
+    font-size: 12px;
+  }
+}

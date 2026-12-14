@@ -1,0 +1,158 @@
+.xg-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green-deep);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #e4f6f2;
+  white-space: nowrap;
+}
+.xg-button:hover {
+  background: #cff0e8;
+}
+.presets .line-title {
+  gap: 5px;
+}
+.presets .line-title h3 {
+  margin-right: auto;
+}
+.xg-route,
+.xg-route div,
+.xg-route b,
+.xg-route button,
+.xg-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.xg-route {
+  justify-content: space-between;
+  background: #eff6fb;
+  border: 1px solid #ccdeed;
+  border-radius: 9px;
+  padding: 6px 13px;
+  color: #345574;
+  font-size: 12px;
+}
+.xg-route small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.xg-route b {
+  white-space: nowrap;
+}
+.xg-steps button {
+  padding: 5px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: #375777;
+}
+.xg-steps i {
+  font-size: 11px;
+  font-weight: 700;
+  font-style: normal;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  background: #dbe8f5;
+}
+.xg-steps button[aria-pressed='true'],
+.xg-steps button:hover {
+  background: white;
+  color: #075b75;
+  font-weight: 600;
+  box-shadow: 0 1px 4px #16477319;
+}
+.xg-steps button[aria-pressed='true'] i {
+  background: #167594;
+  color: white;
+}
+.xg-card {
+  background: #edf8f5;
+  border: 1px solid #c4e4de;
+  color: var(--green-deep);
+  border-radius: 10px;
+  padding: 14px 17px;
+  margin-block: 10px 0;
+  gap: 11px;
+  text-align: left;
+}
+.xg-card span {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.xg-card small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.xg-latest.archives {
+  grid-template-columns: 1fr 1fr;
+}
+.xg-latest .xg-card {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .xg-latest.archives {
+    grid-template-columns: 1fr;
+  }
+  .xg-latest .archive small {
+    display: block;
+  }
+}
+.xg-card:hover {
+  background: #e4f5ef;
+}
+@container (max-width:780px) {
+  .xg-route small {
+    display: none;
+  }
+  .xg-route,
+  .xg-steps button {
+    padding-inline: 7px;
+  }
+  .xg-route div {
+    gap: 3px;
+  }
+}
+@media (max-width: 600px) {
+  .xg-route {
+    display: block;
+    padding: 5px;
+  }
+  .xg-route > div:first-child {
+    display: none;
+  }
+  .xg-route div {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .xg-steps button {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  .xg-steps > .icon {
+    display: none;
+  }
+  .xg-steps i {
+    width: 15px;
+    height: 15px;
+  }
+  .xg-route .xg-steps button {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 375px) {
+  .presets .line-title {
+    flex-wrap: wrap;
+  }
+  .presets .xg-button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+}

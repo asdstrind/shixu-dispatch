@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6f7" />
+    <meta name="dispatch-token" content="__DISPATCH_TOKEN__" />
+    <title>时序 · 车间动态调度</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./board.css" />
+    <link rel="stylesheet" href="./views.css" />
+    <link rel="stylesheet" href="./responsive.css" />
+    <link rel="stylesheet" href="./refine.css" />
+    <link rel="stylesheet" href="./studio.css" />
+    <link rel="stylesheet" href="./execution.css" />
+    <link rel="stylesheet" href="./instruments.css" />
+    <link rel="stylesheet" href="./adaptive.css" />
+    <link rel="stylesheet" href="./paired.css" />
+    <link rel="stylesheet" href="./guide.css" />
+    <link rel="stylesheet" href="./station.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至工作区</a>
+    <header id="top"></header>
+    <main id="main" tabindex="-1"><div class="loading">正在读取车间快照…</div></main>
+    <dialog id="overlay" aria-labelledby="overlay-title"></dialog>
+    <div id="notification" role="status" aria-live="polite"></div>
+    <div id="hint" role="tooltip" hidden></div>
+    <noscript>请启用 JavaScript 以使用调度工作台。</noscript>
+  </body>
+</html>

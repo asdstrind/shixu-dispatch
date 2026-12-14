@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+tmp/
+runtime/
+backups/
+*.sqlite3-*
+.venv/
+.dsh-local/
+node_modules/
+.env
+.env.*
+*.log
+*.key
+*.pem
+*.local.json
+*.[cC][sS][vV].local
+*[aA][pP][iI][-_ ]*[kK][eE][yY]*.[cC][sS][vV]
+*[aA][pP][iI][kK][eE][yY]*.[cC][sS][vV]
+doc/车间制造执行智能体_课程配套资料/*.csv
+doc/车间制造执行智能体_课程配套资料/允许访问的模型.txt
+playwright-report/
+
+# This branch is a public distribution. Never bring local archives or course handouts into it.
+*.bundle
+*.csv
+*.pdf
+*.xlsx
+*.zip
+*.sqlite3
+*.sqlite3-*
+site/
+acceptance/*/
+!acceptance/screens/
+!acceptance/v5/
+acceptance/v5/*
+!acceptance/v5/walkthrough.json

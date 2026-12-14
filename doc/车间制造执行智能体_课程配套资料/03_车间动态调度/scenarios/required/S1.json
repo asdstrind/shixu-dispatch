@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scenario_id": "S1",
+  "scenario_name": "短时故障",
+  "scenario_type": "required",
+  "dataset_id": "BASE",
+  "description": "M01于10:00故障，预计10:30恢复，其余条件与原快照相同。",
+  "user_instruction": "请在保留原计划的基础上处理M01短时故障，比较调整效果并尽量少改计划。",
+  "simulation_time": 600,
+  "task_scope": {
+    "order_ids": [
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05"
+    ],
+    "task_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "equipment_ids": [
+      "M01",
+      "M02",
+      "M03"
+    ]
+  },
+  "state_changes": [
+    {
+      "operation": "update",
+      "table": "equipment_events",
+      "key": {
+        "dataset_id": "BASE",
+        "event_id": "EV-BASE-01"
+      },
+      "values": {
+        "expected_recovery_min": 630
+      }
+    }
+  ],
+  "evaluation_objectives": [
+    "先满足设备能力、工序依赖、故障与占用约束，并保护已完成及在制任务。",
+    "优先保障紧急任务与交期，其次减少设备变更，再减少开始时间总偏移。",
+    "比较右移与允许的设备替代，解释局部调整范围和无法按期的具体原因。"
+  ],
+  "output_requirements": [
+    "调整前后完整计划对照及任务状态，包含所有范围内任务。",
+    "异常事件、直接受影响任务与后续影响传播说明。",
+    "策略、引用规则编号、延期订单数、总延期分钟数、设备变更数、任务变更数及开始时间绝对偏移量。",
+    "能力、冲突、时长、依赖、原计划保护检查结果；计划可行性与交期达成分别说明。",
+    "调整前后计划表、甘特图、结构化JSON及延期原因",
+    "保留知识检索与工具调用记录，列出引用的规则编号"
+  ]
+}

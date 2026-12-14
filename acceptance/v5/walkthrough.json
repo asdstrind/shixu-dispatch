@@ -1,0 +1,168 @@
+{
+  "recommended": "substitute",
+  "verified": {
+    "right_shift": "fd3d280830fbb03cb41042ebacfad1fa570e3c562a2604c7c510274df3cfdfea",
+    "substitute": "232a04c34ab708ddf630b4a86a6b96dd312dd2d5e4ae1a471b0e4198bd8a0254"
+  },
+  "turns": [
+    {
+      "text": "为什么 T06 还不能开工？",
+      "task": "T06",
+      "at": 780,
+      "recipe": {
+        "seed": "disrupted",
+        "moves": []
+      },
+      "compare": {
+        "seed": "substitute",
+        "scenario": {
+          "allow": true,
+          "blocked": {},
+          "recoveries": {}
+        },
+        "moves": []
+      },
+      "receipt": "f679e53143d1a0c91248b15a4115cb77b2b25bbecfd2746222e4d167ca010bbb",
+      "rules": [
+        "D06",
+        "D19",
+        "D16",
+        "D05"
+      ],
+      "order_sha256": "b964abeda7ce6f22f3a424bbf9c4659b61850d80a40e4fc4d7dc750642e27a4d",
+      "checked": "cause",
+      "answer": [
+        "T06 受阻。M03 安排在 15:00–15:30，整批需 30 分钟。",
+        "等待前序 T03 完工。",
+        "前序为 T03 15:00 完工。",
+        "T03 在 12:00–14:00 M01 须先完成同机任务 T02。",
+        "T02 在 10:00–12:00 M01 故障至 12:00。",
+        "具备资格且本分支允许的设备为 M03，仍须避开占用。",
+        "J03 交期 14:00，15:30 完工，预计晚 90 分钟。"
+      ],
+      "model": {
+        "model": "qwen3.7-flash",
+        "mode": "live",
+        "requests": 1,
+        "usage": {
+          "prompt_tokens": 657,
+          "total_tokens": 689,
+          "completion_tokens": 32
+        },
+        "submitted": "cause",
+        "input_sha256": "bf2b425a893eda27dec780471ffb7876706d41ba38fadddb8a7a425b228f9952"
+      }
+    },
+    {
+      "text": "如果 T05 晚开工十分钟会怎样？",
+      "task": "T05",
+      "at": 600,
+      "recipe": {
+        "seed": "substitute",
+        "scenario": {
+          "allow": true,
+          "blocked": {},
+          "recoveries": {}
+        },
+        "moves": []
+      },
+      "compare": {
+        "seed": "disrupted",
+        "moves": []
+      },
+      "receipt": "2c04ecaf54facc004bb280f7080cecf008cb2b99d83b891c52d8b94da303cb00",
+      "rules": [
+        "D01",
+        "D05",
+        "D06",
+        "D13",
+        "D19"
+      ],
+      "order_sha256": "17b7966aadf9bfeaa812bda837138e60b304933b48d969f47d7f7837e2f1e7fd",
+      "checked": "move",
+      "answer": [
+        "按 T05 在 M02 11:10 开工核对，当前分支保持不变。",
+        "仅移动不通过。T02 与 T05 在 M02 的 12:00–12:10 重叠 10 分钟。",
+        "找空档可行。T05 在 14:00–15:00 加工，涉及 T05。1 单延期，共 60 分钟。",
+        "J05 交期 14:00，15:00 完工，预计晚 60 分钟。",
+        "联动顺延可行。T05 在 11:10–12:10 加工，涉及 T05、T02。1 单延期，共 10 分钟。",
+        "J02（急单）交期 14:00，14:10 完工，预计晚 10 分钟。"
+      ],
+      "model": {
+        "model": "qwen3.7-flash",
+        "mode": "live",
+        "requests": 1,
+        "usage": {
+          "prompt_tokens": 663,
+          "total_tokens": 698,
+          "completion_tokens": 35
+        },
+        "submitted": "move",
+        "input_sha256": "295d616f77cc614e37ad266f4bb07a6dfa79748ce276194d53a1b311987e1e4f"
+      }
+    },
+    {
+      "text": "请保留我的手动调整，重新比较，能不能优先保住急单？",
+      "task": "T05",
+      "at": 600,
+      "recipe": {
+        "seed": "substitute",
+        "scenario": {
+          "allow": true,
+          "blocked": {},
+          "recoveries": {}
+        },
+        "moves": [
+          {
+            "task": "T05",
+            "machine": "M02",
+            "start": 670,
+            "at": 600,
+            "method": "flow"
+          }
+        ]
+      },
+      "compare": {
+        "seed": "substitute",
+        "scenario": {
+          "allow": true,
+          "blocked": {},
+          "recoveries": {}
+        },
+        "moves": []
+      },
+      "receipt": "4d3d833e5d3f98d1f20f3f0bdfe0f40eae95c4732ad0acc55e9507d4acec436c",
+      "rules": [
+        "D01",
+        "D03",
+        "D04",
+        "D07",
+        "D27",
+        "D31"
+      ],
+      "order_sha256": "34c76f1db14454ae4f91d464b2f71adb190407cdb8ed3b5a23fabfb6d4a8cc3a",
+      "checked": "improve",
+      "answer": [
+        "保留 T05 的人工指定设备和时段。",
+        "重新生成 2 个方案，2 种策略符合当前约束。",
+        "建议从任务右移起步。按 D07，首先改善的是急单延期，从 10 降到 0 分钟。",
+        "急单 J02 从晚 10 分变为压线按期（14:10 → 14:00）。",
+        "J03 从按期变为晚 90 分（13:30 → 15:30）。",
+        "总延期从 10 分钟变为 90 分钟。",
+        "该结果只供预览，原分支和调度记录均保留。"
+      ],
+      "model": {
+        "model": "qwen3.7-flash",
+        "mode": "live",
+        "requests": 1,
+        "usage": {
+          "prompt_tokens": 695,
+          "total_tokens": 730,
+          "completion_tokens": 35
+        },
+        "submitted": "improve",
+        "input_sha256": "f14780c6ad4ca15005898c5a16303025f5874d7e6283c3f6aa3b2706e4ef044e"
+      }
+    }
+  ]
+}
