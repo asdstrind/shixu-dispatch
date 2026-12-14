@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .base import COURSE, ROOT, Problem, parse, require, sha
+from .base import COURSE, ROOT, parse, require, sha
 
 CHAT = "qwen3.7-flash"
 EMBED = "text-embedding-v4"

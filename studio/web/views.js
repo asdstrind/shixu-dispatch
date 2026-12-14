@@ -19,6 +19,7 @@ import {
   modal,
   download,
 } from './ui.js'
+import { exchange } from './platform.js'
 import { deliveries, planTable, machines, title } from './board.js'
 import { metrics } from './ui.js'
 const toolNames = {
@@ -208,7 +209,7 @@ export function exportMenu(vm) {
 export async function downloadPlan(vm, format) {
   const run = vm.sourceRun
   const headers = { 'X-Dispatch': $('meta[name="dispatch-token"]').content }
-  const r = await fetch('/api/runs/' + run.id + '/' + format, { headers })
+  const r = await exchange('/api/runs/' + run.id + '/' + format, { headers })
   if (!r.ok) throw new Error((await r.json()).error)
   download(
     (run.result?.intent.hypothetical ? 'simulation-' : 'dispatch-') +

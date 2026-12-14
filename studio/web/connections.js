@@ -1,7 +1,8 @@
 import { $, api, esc, icon, badge, kv, options, modal } from './ui.js'
+import { web, device } from './platform.js'
 import { tab } from './session.js'
 export const active = (vm) => vm.boot.connections.profiles.find((p) => p.id === vm.boot.connections.active)
-export const available = (vm) => !vm.boot.connections.offline && (!active(vm).builtin || active(vm).has_key)
+export const available = (vm) => !vm.boot.connections.offline && (active(vm).has_key || (!web && !active(vm).builtin))
 const protocols = { openai: 'OpenAI 兼容 · Chat Completions', anthropic: 'Anthropic · Messages' }
 const outputs = {
   auto: '自动 · 工具优先',
@@ -56,15 +57,15 @@ export function connections(vm, pick) {
      ${
        builtin
          ? ''
-         : `<label class="wide-field">API Key<input type="password" name="key" autocomplete="new-password" maxlength="4096" placeholder="${p.has_key ? '留空保留现有密钥' : '本地无鉴权服务可留空'}"></label>
-     ${p.has_key ? '<label class="check-label wide-field"><input type="checkbox" name="clearKey">清除已保存密钥</label>' : ''}`
+         : `<label class="wide-field">API Key<input type="password" name="key" ${web && !p.has_key ? 'required minlength="8"' : ''} spellcheck="false" autocomplete="new-password" maxlength="4096" placeholder="${p.has_key ? '留空保留现有密钥' : web ? '填写你自己的 API 密钥' : '本地无鉴权服务可留空'}"></label>
+     ${p.has_key && !web ? '<label class="check-label wide-field"><input type="checkbox" name="clearKey">清除已保存密钥</label>' : ''}`
      }
      <label>输出方式<select name="output">${options(outputs, p.output)}</select></label>
      <label class="check-label"><input name="stream" type="checkbox" ${p.stream ? 'checked' : ''}>流式响应</label>
      <label>单次超时 / 秒<input required name="timeout" type="number" min="3" max="180" step="1" value="${p.timeout}"></label>
      <label>失败重试 / 次<input required name="retries" type="number" min="0" max="3" step="1" value="${p.retries}"></label>
      </fieldset>
-     <p class="subtext">${p.id === 'course' ? esc(p.notice) + ' 只向课程指定地址请求清单内的模型，首次语义检索会向量化第三题规则。' : builtin ? '此项只使用本地规则。调用真实模型请先添加自己的连接。' : '密钥由 Windows 按当前用户加密。仅本机地址支持 HTTP。向量检索会把规则和检索语句发给同一服务。'}</p>
+     <p class="subtext">${web ? device.notice : p.id === 'course' ? esc(p.notice) + ' 只向课程指定地址请求清单内的模型，首次语义检索会向量化第三题规则。' : builtin ? '此项只使用本地规则。调用真实模型请先添加自己的连接。' : '密钥由 Windows 按当前用户加密。仅本机地址支持 HTTP。向量检索会把规则和检索语句发给同一服务。'}</p>
      <div class="connection-actions">
        ${p.id && !builtin ? '<button type="button" class="danger-link" data-act="delete-profile">删除</button>' : ''}
        ${p.id && !builtin ? `<button type="button" class="small-button" data-act="probe">测试连接</button>${p.id !== config.active ? '<button type="button" class="small-button" data-act="select-profile">切换到此模型</button>' : ''}` : ''}
@@ -120,7 +121,7 @@ export async function changeConnection(vm, act, refresh) {
   let request
   if (act === 'select-profile') request = { action: 'select', id }
   else if (act === 'delete-profile') {
-    if (!confirm('确认删除此模型连接和本机保存的密钥？历史记录会保留。')) return
+    if (!confirm(web && vm.boot.connections.profiles.length === 1 ? '删除最后一个连接和密钥？本机历史保留，下次需要重新填写。' : '确认删除此模型连接和本机保存的密钥？历史记录会保留。')) return
     request = { action: 'delete', id }
   } else {
     if (!f.reportValidity()) return
@@ -147,6 +148,7 @@ export async function changeConnection(vm, act, refresh) {
   try {
     const removedActive = act === 'delete-profile' && id === vm.boot.connections.active
     vm.boot.connections = await api('connections', { ...request, revision })
+    if (web && !vm.boot.connections.profiles.length) return device.lock()
     vm.mode =
       available(vm) && !removedActive && (act !== 'delete-profile' || vm.mode === 'live') ? 'live' : 'offline'
     tab.setItem('dispatch-mode', vm.mode)
@@ -161,6 +163,22 @@ export async function changeConnection(vm, act, refresh) {
   }
 }
 export function systemInfo(vm) {
+  if (web) {
+    modal('浏览器与数据', `
+      <div class="facts">${kv('应用版本', vm.boot.version)}${kv('运行位置', '本机浏览器 · WebAssembly')}${kv('模型连接', device.persistent ? '浏览器加密保存' : '本次使用')}${kv('知识条目', vm.boot.documents + ' 条')}</div>
+      <h3>模型与 API</h3><p>${device.notice}</p>
+      <button class="small-button" data-act="settings">${icon('setting')}管理连接与密钥</button>
+      <h3>调度记录与沙盘</h3>
+      <p>${device.storage && device.persistent ? '运行记录和已保存分支保存在当前浏览器，不会自动同步。清理网站数据将删除这些内容。' : '本次连接与新记录只保留在当前页，关闭或刷新后将丢失。'}备份包含对话和已保存分支，不含密钥。可用公开桌面版恢复。</p>
+      <button class="small-button" data-act="backup">${icon('database')}下载历史备份</button>
+      <p class="subtext" id="backup-result"></p>
+      <h3>退出此设备</h3><p>清除连接后，本浏览器下次访问需要重新填写 API 密钥。</p>
+      <button class="small-button" id="forget-credentials">忘记所有连接与密钥</button>
+      <button class="danger-link" id="forget-workspace">清除本机数据与密钥</button>`)
+    $('#forget-credentials').onclick = () => device.forget(false)
+    $('#forget-workspace').onclick = () => device.forget(true)
+    return
+  }
   modal(
     '工作台与数据',
     `<div class="facts">${kv('软件版本', vm.boot.version)}${kv('运行位置', '本机 · 127.0.0.1')}${kv('原始资料', '第三题 03_车间动态调度')}${kv('知识条目', vm.boot.documents + ' 条')}</div>

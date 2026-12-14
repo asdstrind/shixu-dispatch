@@ -1,0 +1,680 @@
+/* First-use desk. The two S2 plans come from the checked event model at build time. */
+body.entering {
+  background: radial-gradient(ellipse at 22% 49%, #e0edec, transparent 67%), #f1f5f7;
+}
+body.entering > :is(#main, #top, .skip, #notification, #hint) {
+  display: none !important;
+}
+#access {
+  color: #102d3b;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 26px 4vw;
+}
+#access [hidden] {
+  display: none !important;
+}
+.access-loading {
+  color: #125751;
+  text-align: center;
+  font-size: 16px;
+}
+.gate-shell {
+  margin: auto;
+  width: min(1140px, 100%);
+  min-width: 0;
+}
+.gate-top,
+.gate-logo,
+.gate-links,
+.gate-links a,
+.gate-footer,
+.gate-footer span,
+.case-overline,
+.case-overline span,
+.case-bar,
+.case-bar > span,
+.gate-safe,
+#gate-progress,
+.gate-primary,
+.case-machine {
+  display: flex;
+  align-items: center;
+}
+.gate-top,
+.gate-footer,
+.case-bar {
+  justify-content: space-between;
+  gap: 12px;
+}
+.gate-top {
+  margin: 0 3px 22px;
+}
+.gate-logo {
+  gap: 10px;
+}
+.gate-logo b {
+  font-size: 23px;
+  letter-spacing: 0.025em;
+}
+.gate-logo span {
+  margin-left: 4px;
+  padding-left: 14px;
+  line-height: 18px;
+  border-left: 1px solid #c6d3d8;
+  color: #496372;
+  font-size: 14px;
+}
+.gate-links {
+  gap: 22px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.gate-links a {
+  text-decoration: none;
+  gap: 3px;
+  color: #536d7b;
+}
+.gate-links a:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+.gate-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(402px, 1fr);
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 18px 55px #0d384b0f,
+    0 2px 8px #183d4609,
+    0 0 0 1px #153c4310;
+}
+.gate-footer {
+  margin: 18px 4px 0;
+  font-size: 12px;
+  color: #627886;
+}
+.gate-footer span {
+  gap: 6px;
+}
+.case-preview {
+  --lane-width: 138px;
+  min-width: 0;
+  color: #f3f8ff;
+  padding: 38px clamp(30px, 3.2vw, 47px) 35px;
+  background: linear-gradient(146deg, #0d2738 14%, #102f40 60%, #0d3640);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.case-preview::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background:
+    radial-gradient(ellipse at 88% 12%, #2a978921, transparent 65%),
+    linear-gradient(123deg, transparent 50%, #91f8d709 50.2%, transparent 50.5%) center / 72px 94px,
+    linear-gradient(56deg, transparent 50%, #91f8d70a 50.2%, transparent 50.5%) center / 72px 94px;
+  mask-image: linear-gradient(210deg, #000 0%, transparent 65%);
+}
+.case-overline {
+  gap: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #9cc1ce;
+  font-variant-numeric: tabular-nums;
+}
+.case-overline i {
+  width: 1px;
+  height: 11px;
+  background: #618392;
+}
+.case-overline span {
+  gap: 7px;
+  color: #80edce;
+}
+.case-overline .case-clock {
+  margin-left: auto;
+  color: #bfd7df;
+  font-weight: 400;
+}
+#access h1 {
+  font-size: clamp(30px, 2.9vw, 40px);
+  margin: 17px 0 25px;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  font-weight: 650;
+  color: #f2fafa;
+}
+.case-bar {
+  margin-bottom: 21px;
+}
+.case-bar > div {
+  border-radius: 10px;
+  display: flex;
+  padding: 3px;
+  background: #081e2baa;
+  box-shadow: inset 0 0 0 1px #d6ecff17;
+}
+.case-bar button {
+  border-radius: 7px;
+  padding: 7px 18px;
+  font-size: 13px;
+  color: #c1d7e1;
+  font-weight: 600;
+}
+.case-bar button:is(:hover, :focus-visible) {
+  color: white;
+  background: #2b4b5c;
+}
+.case-bar button[aria-pressed='true'] {
+  background: #a4f1d9;
+  color: #104742;
+}
+.case-bar > span {
+  color: #a9c6d1;
+  font-size: 12px;
+  gap: 5px;
+}
+#gate-chart {
+  padding-right: 12px;
+  position: relative;
+}
+.case-lane,
+.case-ticks {
+  display: grid;
+  grid-template-columns: var(--lane-width) minmax(0, 1fr);
+  align-items: center;
+}
+.case-ticks {
+  height: 24px;
+  border-bottom: 1px solid #a3c2d51e;
+  font-size: 11px;
+  font-weight: 500;
+  color: #a9c5d0;
+}
+.case-ticks > span {
+  padding-left: 5px;
+}
+.case-ticks > div {
+  position: relative;
+  height: 100%;
+}
+.case-ticks i {
+  position: absolute;
+  transform: translateX(-50%);
+  font-style: normal;
+}
+.case-ticks i:nth-child(4) {
+  color: #ffcc8f;
+}
+.case-lane {
+  border-bottom: 1px solid #a3c2d51e;
+}
+.case-machine {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.case-machine span {
+  display: flex;
+  flex-direction: column;
+}
+.case-machine small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #aac3ce;
+}
+.case-machine svg {
+  width: 65px;
+  height: 61px;
+  overflow: visible;
+  margin-left: -4px;
+  filter: drop-shadow(0 4px 4px #02121840);
+}
+.case-cells {
+  height: 100%;
+  min-height: 54px;
+  position: relative;
+  background: repeating-linear-gradient(to right, #adcdda1a 0 1px, transparent 1px 25%);
+  border-right: 1px solid #adcdda1a;
+}
+.case-cells::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 75%;
+  border-left: 1px dashed #ffbb6aa8;
+  pointer-events: none;
+}
+.case-task,
+.case-fault {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  position: absolute;
+  top: calc(50% - 13.5px);
+  font-size: 12px;
+  border-radius: 5px;
+  color: #dfeefa;
+  background: #36566a;
+  font-weight: 600;
+  font-style: normal;
+  box-shadow: inset 0 0 0 1px #0d2a3b;
+}
+.case-fault {
+  background: repeating-linear-gradient(130deg, #674432 0 5px, #513b32 5px 10px);
+  color: #ffce94;
+  box-shadow: inset 0 0 0 1px #ffb87367;
+}
+.case-transfer {
+  background: #67e1bd;
+  color: #0c3830;
+}
+.case-dependent {
+  background: #337777;
+  color: #defff6;
+}
+.case-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 21px 0 13px;
+}
+.case-numbers > span {
+  font-size: 12px;
+  color: #aec9d3;
+  line-height: 1.3;
+}
+.case-numbers > span + span {
+  padding-left: clamp(15px, 2vw, 32px);
+  border-left: 1px solid #96bdc535;
+}
+.case-numbers b {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(21px, 1.9vw, 26px);
+  color: #f5fbff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.case-numbers small {
+  font-size: 13px;
+  font-weight: 500;
+}
+#case-impact .saved {
+  color: #74ebc8;
+}
+#case-impact .late {
+  color: #ffc08c;
+}
+#case-impact p {
+  color: #c7dce3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.gate-pane {
+  padding: 36px clamp(30px, 3.6vw, 56px) 29px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: #fff;
+}
+#gate-action h2 {
+  margin: 0 0 7px;
+  line-height: 1.3;
+  color: #102e3a;
+  font-size: 27px;
+  font-weight: 670;
+}
+.gate-intro {
+  font-size: 14px;
+  color: #536b78;
+  margin-bottom: 23px;
+}
+#gate-form {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  grid-template-columns: 100%;
+}
+#gate-form label {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  grid-template-columns: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: #354f5f;
+}
+#gate-form :is(select, input) {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #162d3b;
+  font-weight: 450;
+  background-color: white;
+  border: 1px solid #cedbe1;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px #142a3d05;
+}
+#gate-form :is(input, select):focus {
+  border-color: #08826f;
+  outline: 3px solid #0cb78b1c;
+}
+#gate-form input:read-only {
+  background: #f3f7f8;
+  color: #4b6470;
+  font-size: 13px;
+}
+.gate-controls {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 13px;
+}
+#gate-endpoint {
+  padding: 10px 12px;
+  border: 1px solid #d7e1e6;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 9px;
+  background: #f3f7f8;
+  font: inherit;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  color: #415b6b;
+}
+.gate-field {
+  position: relative;
+  display: block;
+}
+#gate-form #gate-secret {
+  padding-right: 43px;
+}
+#gate-eye {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  height: 40px;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  color: #577580;
+}
+.gate-safe {
+  color: #526974;
+  font-size: 12px;
+  line-height: 1.6;
+  gap: 7px;
+  align-items: flex-start;
+}
+.gate-safe svg {
+  margin-top: 2px;
+  color: var(--green);
+}
+#gate-error {
+  font-size: 13px;
+  background: #fff2ea;
+  color: #973821;
+  padding: 8px 11px;
+  border-radius: 8px;
+}
+.gate-primary {
+  gap: 14px;
+  justify-content: center;
+  width: 100%;
+  font-weight: 600;
+  font-size: 15px;
+  height: 47px;
+  border-radius: 10px;
+  color: #fff;
+  background: #087a6a;
+  box-shadow: 0 2px 4px #0b674c1e;
+}
+.gate-primary:hover:not(:disabled) {
+  background: #056658;
+}
+.gate-alt {
+  font-size: 13px;
+  color: var(--green-deep);
+  padding: 9px 0;
+  text-decoration: underline;
+  width: 100%;
+}
+.gate-emblem {
+  color: #066557;
+  background: #e4f7f1;
+  width: 47px;
+  height: 47px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 21px;
+}
+#gate-progress {
+  color: #617984;
+  font-size: 12px;
+  gap: 7px;
+  justify-content: center;
+  margin: 15px 0 0;
+}
+#gate-progress span:first-child {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d69641;
+}
+#gate-progress .available:first-child {
+  background: #139776;
+}
+#forget-credentials {
+  margin-right: 12px;
+}
+@media (min-width: 921px) and (max-height: 810px) {
+  #access {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+  .gate-top {
+    margin-bottom: 13px;
+  }
+  .gate-footer {
+    margin-top: 12px;
+  }
+  .gate-pane {
+    padding-block: 24px 19px;
+  }
+  .case-preview {
+    padding-block: 26px 23px;
+  }
+  #access h1 {
+    margin: 14px 0 19px;
+    font-size: 32px;
+  }
+  .gate-intro {
+    margin-bottom: 16px;
+  }
+  #gate-form {
+    gap: 11px;
+  }
+  .case-machine svg {
+    height: 55px;
+  }
+}
+@media (max-width: 1060px) {
+  .case-preview {
+    --lane-width: 118px;
+  }
+  .case-machine svg {
+    width: 54px;
+  }
+  .case-machine {
+    gap: 3px;
+  }
+  .case-task,
+  .case-fault {
+    font-size: 11px;
+  }
+}
+@media (max-width: 920px) {
+  #access {
+    padding: 18px 24px;
+  }
+  .gate-shell {
+    max-width: 595px;
+  }
+  .gate-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gate-pane {
+    grid-row: 1;
+    padding: 34px 40px;
+  }
+  .case-preview {
+    padding: 30px 38px;
+  }
+  .gate-top {
+    margin-bottom: 16px;
+  }
+  #access h1 {
+    margin-block: 12px 16px;
+    font-size: 26px;
+  }
+  #access h1 br {
+    display: none;
+  }
+  .gate-logo span {
+    display: none;
+  }
+}
+@media (max-width: 570px) {
+  #access {
+    padding: 16px 12px;
+  }
+  .gate-body {
+    border-radius: 18px;
+  }
+  .gate-pane {
+    padding: 25px 20px 21px;
+  }
+  #gate-action h2 {
+    font-size: 24px;
+  }
+  .gate-intro {
+    font-size: 13px;
+    margin-bottom: 19px;
+  }
+  .gate-logo {
+    gap: 7px;
+  }
+  .gate-logo b {
+    font-size: 20px;
+  }
+  .gate-logo img {
+    width: 30px;
+    height: 30px;
+  }
+  .gate-links {
+    gap: 13px;
+    font-size: 12px;
+  }
+  .gate-controls {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #gate-form {
+    gap: 12px;
+  }
+  #gate-form :is(input, select) {
+    font-size: 16px;
+    padding-inline: 10px;
+  }
+  #gate-form input:read-only {
+    font-size: 12px;
+  }
+  .case-preview {
+    padding: 23px 17px;
+    --lane-width: 85px;
+  }
+  .case-machine small,
+  .case-bar > span {
+    display: none;
+  }
+  .case-machine svg {
+    width: 45px;
+    height: 51px;
+  }
+  .case-machine {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .case-task,
+  .case-fault {
+    font-size: 10px;
+    height: 24px;
+    top: calc(50% - 12px);
+  }
+  .case-cells {
+    min-height: 45px;
+  }
+  .case-ticks {
+    font-size: 10px;
+  }
+  .case-numbers b {
+    font-size: 20px;
+  }
+  .case-numbers > span + span {
+    padding-left: 12px;
+  }
+  #access h1 {
+    font-size: 22px;
+  }
+  #access h1 br {
+    display: block;
+  }
+  .gate-footer {
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 366px) {
+  .case-preview {
+    --lane-width: 69px;
+  }
+  .case-machine svg {
+    width: 36px;
+  }
+  .gate-links {
+    gap: 10px;
+    font-size: 11px;
+  }
+  .gate-links a:last-child {
+    display: none;
+  }
+  .case-task {
+    font-size: 9px;
+  }
+  .case-dependent {
+    text-shadow: 0 0 2px #052e31;
+  }
+  .case-numbers small {
+    font-size: 11px;
+  }
+  .gate-footer {
+    gap: 4px;
+  }
+}

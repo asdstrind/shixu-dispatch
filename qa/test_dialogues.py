@@ -6,8 +6,8 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from qa.dialogue_cases import THREADS
-from qa.thread_check import assert_turn, initial, prompt
 from qa.support import isolated
+from qa.thread_check import assert_turn, initial, prompt
 from studio import course, decisions, followup, transport
 from studio.base import Clarify, Problem
 from studio.jobs import Jobs
@@ -23,8 +23,13 @@ class TranscriptTests(unittest.TestCase):
                 prior = initial(s)
                 previous = confirmed = None
                 for n, case in enumerate(rows, 1):
-                    request = dict(text=prompt(s, case), ref=ref, mode="offline",
-                                   request_id=uuid4().hex, parent=previous["id"] if previous else None)
+                    request = dict(
+                        text=prompt(s, case),
+                        ref=ref,
+                        mode="offline",
+                        request_id=uuid4().hex,
+                        parent=previous["id"] if previous else None,
+                    )
                     run = jobs.wait(jobs.submit(request)["id"])
                     with self.subTest(ref=ref, turn=n):
                         assert_turn(s, n, run, prior, previous, confirmed)

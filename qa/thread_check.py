@@ -1,4 +1,5 @@
 """Recheck the 99 original operator turns without loading third-party histories."""
+
 import re
 
 from qa.dialogue_cases import THREADS

@@ -4,9 +4,9 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
+from qa.support import SCENES, local_case
 from studio import course, recovery, validator
 from studio.base import Clarify, Problem, clock
-from qa.support import SCENES, local_case
 from studio.language import interpret
 
 

@@ -1,28 +1,33 @@
+import { web, device } from './platform.js'
 import { api, toast } from './ui.js'
 
 // Keep drafts and navigation per tab. A restricted browser can still run in memory.
+const prefix = web ? 'shixu-v5/' : ''
 const memory = new Map()
 export const tab = {
   getItem(key) {
     if (memory.has(key)) return memory.get(key)
+    if (web && !device.persistent) return null
     try {
-      return sessionStorage.getItem(key)
+      return sessionStorage.getItem(prefix + key)
     } catch {
       return null
     }
   },
   setItem(key, value) {
     memory.set(key, value)
+    if (web && !device.persistent) return
     try {
-      sessionStorage.setItem(key, value)
+      sessionStorage.setItem(prefix + key, value)
     } catch {
       /* session storage may be disabled */
     }
   },
   removeItem(key) {
     memory.set(key, null)
+    if (web && !device.persistent) return
     try {
-      sessionStorage.removeItem(key)
+      sessionStorage.removeItem(prefix + key)
     } catch {
       /* same in-memory tombstone */
     }

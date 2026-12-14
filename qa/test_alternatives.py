@@ -5,10 +5,9 @@ from collections import Counter
 from itertools import product
 from types import SimpleNamespace
 
-from qa.support import isolated
+from qa.support import isolated, local_case
 from studio import lab, manual, simulation, solver, validator
 from studio.base import Problem, dump, parse, sha
-from qa.support import local_case
 from studio.knowledge import Library
 
 

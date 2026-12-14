@@ -93,7 +93,10 @@ def packet(profile, spec, facts, session, output):
         body["messages"].insert(0, {"role": "system", "content": system})
         if profile["url"] == GO["url"] and profile["model"].startswith("deepseek"):
             body.update(temperature=0, thinking={"type": "disabled"})
-        if profile.get("id") == "course":
+        if profile.get("id") == "course" or (
+            profile["url"] == "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            and profile["model"].lower().startswith("qwen")
+        ):
             body.update(temperature=0, enable_thinking=False)
             if profile["stream"]:
                 body["stream_options"] = {"include_usage": True}

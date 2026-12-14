@@ -26,11 +26,19 @@ class DeliveryTests(unittest.TestCase):
 
     def structured_args(self):
         return {
-            "interpret_report": dict(action="schedule", allow=True, changes=[], goals=["due"],
+            "interpret_report": dict(
+                action="schedule",
+                allow=True,
+                changes=[],
+                goals=["due"],
                 queries=["紧急订单 JC02 最早完工", "M01 故障影响", "局部调整方案"],
-                subjects=["JC02"], topic="orders"),
+                subjects=["JC02"],
+                topic="orders",
+            ),
             "choose_repair": dict(rule="D03", strategy="right_shift", task=""),
-            "recommend_plan": dict(criterion="urgent_delay", references=["D07","D08"], strategy="right_shift"),
+            "recommend_plan": dict(
+                criterion="urgent_delay", references=["D07", "D08"], strategy="right_shift"
+            ),
         }
 
     def exercise(self, text, records=None):

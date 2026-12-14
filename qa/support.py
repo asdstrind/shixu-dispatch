@@ -81,8 +81,9 @@ def local_case(test, ref):
     jobs = Jobs(isolated(test))
     try:
         s = course.load(ref)
-        request = dict(text=s["description"] + s["instruction"], ref=ref,
-                       mode="offline", request_id=uuid4().hex)
+        request = dict(
+            text=s["description"] + s["instruction"], ref=ref, mode="offline", request_id=uuid4().hex
+        )
         run = jobs.wait(jobs.submit(request)["id"])
         test.assertEqual(run["status"], "done")
         return run

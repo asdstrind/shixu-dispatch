@@ -1,0 +1,12 @@
+{
+  "name": "shixu-web",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}

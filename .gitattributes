@@ -4,5 +4,6 @@
 *.cmd text eol=crlf
 doc/** -text
 *.tsv text eol=lf
+browser/LICENSE-*.txt -text
 *.db binary
 *.xlsx binary

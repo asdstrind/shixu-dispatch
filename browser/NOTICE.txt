@@ -1,0 +1,25 @@
+Shixu 5.0 browser edition
+
+The following unmodified runtime files are distributed from the locked pyodide npm archive
+(version 314.0.8). Rebuild instructions are in browser/build.py.
+https://github.com/asdstrind/shixu-dispatch/tree/main/browser
+
+See LICENSE-Pyodide.txt and LICENSE-CPython.txt in this directory.
+
+Pyodide 314.0.8, copyright Pyodide contributors and Mozilla.
+Mozilla Public License 2.0
+https://www.mozilla.org/MPL/2.0/
+Source code for the runtime and component recipes
+https://github.com/pyodide/pyodide/tree/314.0.8
+https://www.npmjs.com/package/pyodide/v/314.0.8
+
+CPython 3.14.2, copyright Python Software Foundation and contributors.
+Python Software Foundation License Version 2 and included licenses
+https://docs.python.org/3.14/license.html
+https://github.com/python/cpython/tree/v3.14.2
+
+SQLite is dedicated to the public domain.
+https://sqlite.org/copyright.html
+
+S2 and the other simulation inputs are educational examples from the topic 3 dataset.
+No API credentials or user histories ship with this application.

@@ -1,3 +1,5 @@
+import {exchange} from './platform.js'
+
 export const $ = (s, root = document) => root.querySelector(s)
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)]
 export const esc = (v) =>
@@ -129,7 +131,7 @@ export const table = (heads, rows, cls = '') =>
   `<div class="table-scroll"><table class="${cls}"><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 export const token = $('meta[name="dispatch-token"]').content
 export async function api(path, data, signal) {
-  const r = await fetch('/api/' + path, {
+  const r = await exchange('/api/' + path, {
     method: data === undefined ? 'GET' : 'POST',
     headers: { 'X-Dispatch': token, 'Content-Type': 'application/json' },
     keepalive: path === 'lab/cancel',
@@ -141,7 +143,7 @@ export async function api(path, data, signal) {
   return json
 }
 export async function follow(id, after, signal, update) {
-  const res = await fetch('/api/runs/' + id + '/stream?after=' + after, {
+  const res = await exchange('/api/runs/' + id + '/stream?after=' + after, {
     headers: { 'X-Dispatch': token },
     signal,
   })

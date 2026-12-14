@@ -8,11 +8,11 @@ from unittest.mock import patch
 from uuid import uuid4
 from xml.etree.ElementTree import fromstring
 
+from qa.support import SCENES, local_case
 from studio import course, solver, transport, validator
 from studio.agent import Agent, recheck
-from studio.base import Clarify, Problem, parse, sha
+from studio.base import Clarify, Problem, sha
 from studio.chart import svg_plan
-from qa.support import SCENES, local_case
 from studio.knowledge import Library
 
 
@@ -251,6 +251,7 @@ class AgentTests(unittest.TestCase):
 
     def test_no_inherited_credentials(self):
         import os
+
         from studio import course_api, profiles
 
         with patch.dict(os.environ, {"MI_GO_API_KEY": "ignored", "OPENCODE_GO_API_KEY": "ignored"}):
