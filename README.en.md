@@ -2,11 +2,30 @@
 
 <h1 align="center">Shixu · Shop Floor Scheduling Agent</h1>
 
-<p align="center"><a href="./README.md">简体中文</a>　·　<strong>English</strong></p>
+<p align="center"><strong><a href="https://asdstrind.github.io/shixu-dispatch/">Launch web app ↗</a></strong>　·　<a href="./README.md">简体中文</a>　·　<strong>English</strong></p>
 
 Why does an idle drill have to wait after a milling machine fails? Trace the dependency chain, drag an operation on the Gantt chart, then check which orders will arrive late. **Shixu** combines discrete-event simulation, interactive rescheduling and an agent that can explain each decision. The workbench and its operator prompts are in Simplified Chinese.
 
 ![Five workstations, linked operations and delivery impact for E02](./acceptance/screens/v5-projection.png)
+
+## Web app and API keys
+
+**[Open the web app](https://asdstrind.github.io/shixu-dispatch/)** · [Run locally](#run-locally) · [Deploy the static site](#deploy-the-static-site)
+
+The landing page compares two S2 schedules without a key. The full web workbench requires **your own API key on the first visit from each device or browser profile**. Saving a connection does not send a test request or confirm that your key is valid. Use the local offline edition for key-free access.
+
+1. Select your provider and check the host, region and model ID. The app supports OpenAI-compatible Chat Completions and Anthropic Messages. A custom endpoint must use HTTPS and allow cross-origin requests from the deployed site.
+2. Use a revocable key with a spending limit. Inference goes directly from the browser to your selected provider. There is no project-operated model proxy. Select the model name at the top right to test, replace or delete a connection. Tests, live scheduling and live sandbox questions may be billable.
+3. Changing the service URL or protocol requires a new key. Under **工作台与数据** you can download history, forget all connections or erase this browser's workspace. Forgetting connections removes model settings and keys while preserving saved schedules. Backups include conversations and exclude keys.
+4. A new computer, another browser profile or cleared site data requires setup again. The app has no credential sync service. Private browsing, permissions and storage eviction can affect persistence.
+
+| Storage mode | Next visit | History |
+| --- | --- | --- |
+| 记住此浏览器 · Remember this browser (default) | Automatic local unlock | Stored in this browser |
+| 每次用本地口令解锁 · Passphrase | Unlock locally each time. Reset connections if you lose the passphrase. | Stored locally. The passphrase protects connections only. |
+| 仅本次使用 · This session only | Re-enter after reload or close | Temporary workspace, separate from existing history |
+
+**Key security.** The default mode stores AES-GCM ciphertext and a non-exportable browser key in IndexedDB. Passphrase mode derives a key with PBKDF2. Browser storage is scoped to an origin, which can include other projects hosted under the same domain. Automatic unlock cannot protect against malicious same-origin code, a compromised device or privileged extensions. Avoid production credentials. If your provider prohibits client-side keys or your data is sensitive, use the local edition or a controlled deployment. See [MDN on the same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy) and [OpenAI's key safety recommendations](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
 
 ## Follow a disruption
 
@@ -54,3 +73,18 @@ python -I -B -S -X utf8 dispatch.py test
 ```
 
 The suite runs without model credits and checks 99 conversational turns and schedule digests for eight scenarios. Optional UI tests require Node.js 20.11+ and Chrome. Run `npm --prefix qa ci` and `npm --prefix qa test` from the repository root.
+
+## Deploy the static site
+
+The [Pages workflow](./.github/workflows/pages.yml) builds from main, checks all eight scenarios and publishes only `site/`. Set the Pages source to **GitHub Actions** in your own repository. To preview locally, install Node.js 22+, npm and Python 3.11+, then run the following commands.
+
+```sh
+npm ci --prefix browser --ignore-scripts
+python browser/build.py
+node qa/engine.mjs
+python browser/serve.py
+```
+
+Open the [loopback preview](http://127.0.0.1:39563/shixu-dispatch/). In a second terminal, run `npm ci --prefix qa --ignore-scripts` and `node qa/web.mjs` for the first-use, key removal, redirect and device isolation checks. All provider requests are intercepted by test doubles.
+
+[Pyodide](https://pyodide.org/en/stable/usage/webworker.html) runs Python and SQLite in a dedicated Web Worker. Use a modern browser with WebAssembly, Web Crypto and Web Locks. Prefer a dedicated HTTPS origin, serve `.mjs` as JavaScript and `.wasm` as `application/wasm`. The runtime downloads on first use. Other tabs wait for the active tab to close to avoid overwriting local history. See the [runtime notices](./browser/NOTICE.txt).
