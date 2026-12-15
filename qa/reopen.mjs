@@ -83,6 +83,7 @@ async function visit(device, work) {
 async function enroll(p, model, key) {
   await p.waitForSelector('#gate-progress .available')
   assert.equal(await p.inputValue('#gate-secret'), '')
+  if (!(await p.locator('#gate-settings').evaluate((el) => el.open))) await p.click('#gate-settings summary')
   await p.selectOption('#gate-provider', 'compatible')
   await p.fill('#gate-url', 'https://isolated.invalid/v1')
   await p.fill('#gate-model', model)

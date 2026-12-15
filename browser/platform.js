@@ -8,6 +8,17 @@ let worker,
 const pending = new Map()
 
 export const device = {
+  defaults: Object.freeze({
+    name: '阿里云百炼 · 北京',
+    protocol: 'openai',
+    url: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    model: 'qwen3.7-flash',
+    embedding: 'text-embedding-v4',
+    stream: true,
+    output: 'auto',
+    timeout: 60,
+    retries: 0,
+  }),
   policy: 'device',
   storage: true,
   get persistent() {

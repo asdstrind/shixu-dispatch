@@ -384,19 +384,32 @@ body.entering > :is(#main, #top, .skip, #notification, #hint) {
   grid-template-columns: 1.15fr 1fr;
   gap: 13px;
 }
-#gate-endpoint {
-  padding: 10px 12px;
-  border: 1px solid #d7e1e6;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  border-radius: 9px;
-  background: #f3f7f8;
-  font: inherit;
-  font-weight: 450;
+.gate-summary {
+  display: grid;
+  gap: 4px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: #eef7f5;
+  color: #28574f;
+  font-size: 13px;
   overflow-wrap: anywhere;
   line-height: 1.45;
-  color: #415b6b;
+}
+.gate-summary strong {
+  font-size: 15px;
+}
+#gate-endpoint {
+  font-size: 12px;
+  color: #486570;
+}
+#gate-settings summary {
+  cursor: pointer;
+  color: #087363;
+  font-size: 14px;
+  font-weight: 600;
+}
+#gate-settings > :not(summary) {
+  margin-top: 12px;
 }
 .gate-field {
   position: relative;

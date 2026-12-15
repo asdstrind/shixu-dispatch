@@ -26,14 +26,10 @@ export function connections(vm, pick) {
   const config = vm.boot.connections
   const p = config.profiles.find((x) => x.id === (pick ?? config.active)) || {
     id: '',
-    url: '',
-    name: '',
-    protocol: 'openai',
-    model: '',
-    stream: true,
-    output: 'auto',
-    timeout: 50,
-    retries: 1,
+    ...(web ? device.defaults : {
+      url: '', name: '', protocol: 'openai', model: '',
+      stream: true, output: 'auto', timeout: 50, retries: 1,
+    }),
   }
   const builtin = p.builtin
   modal(
@@ -49,6 +45,7 @@ export function connections(vm, pick) {
     </div><div class="profile-editor">
      <div class="line-title"><h3>${builtin ? '预置连接' : p.id ? '编辑连接' : '添加连接'}</h3>${p.id ? badge(p.has_key ? '已配置密钥' : builtin ? '未读取到凭证' : '未设置密钥', p.has_key ? 'green' : 'amber') : ''}</div>
      <form id="profile-form" autocomplete="off" data-id="${p.id}"><fieldset ${builtin ? 'disabled' : ''}>
+     ${web ? '<button type="button" id="use-bailian" class="small-button wide-field">恢复百炼默认配置</button>' : ''}
      <label>连接名称<input required name="name" maxlength="46" placeholder="服务商或用途" value="${esc(p.name)}"></label>
      <label>API 协议<select name="protocol">${options(protocols, p.protocol)}</select></label>
      <label class="wide-field">Base URL<input name="url" required type="${builtin ? 'text' : 'url'}" value="${esc(p.url)}" maxlength="280" placeholder="https://…/v1" spellcheck="false"></label>
@@ -85,10 +82,33 @@ export function connections(vm, pick) {
     $('option[value=prompt]', output).disabled = a
     if (a && ['schema', 'prompt'].includes(output.value)) output.value = 'tools'
   }
+  if (web) {
+    $('#use-bailian').onclick = () => {
+      const defaults = device.defaults
+      const changed = ['url', 'protocol'].some((k) => f.elements[k].value.trim() !== defaults[k])
+      if (changed) f.elements.key.value = ''
+      for (const [name, value] of Object.entries(defaults)) {
+        if (name === 'stream') f.elements.stream.checked = value
+        else f.elements[name].value = value
+      }
+      toggle()
+      f.elements.model.dispatchEvent(new Event('input', { bubbles: true }))
+      f.elements.key.placeholder = p.has_key ? '留空保留现有密钥' : '填写你自己的 API 密钥'
+      if (p.url !== defaults.url || p.protocol !== defaults.protocol) {
+        f.elements.key.placeholder = '服务已更换，请重新填写 API Key'
+        $('#probe-result').textContent = '请填写百炼密钥，再保存并启用。'
+      }
+    }
+  }
   f.elements.protocol.onchange = toggle
   toggle()
   f.oninput = (event) => {
-    if (web && ['url', 'protocol'].includes(event.target.name)) f.elements.key.value = ''
+    if (web && ['url', 'protocol'].includes(event.target.name)) {
+      f.elements.key.value = ''
+      const needsKey = !p.has_key || p.url !== f.elements.url.value.trim() ||
+        p.protocol !== f.elements.protocol.value
+      f.elements.key.placeholder = needsKey ? '请填写对应服务的 API Key' : '留空保留现有密钥'
+    }
     f.dataset.dirty = 'yes'
     for (const btn of f.querySelectorAll('[data-act="probe"],[data-act="select-profile"]'))
       btn.disabled = true

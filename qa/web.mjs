@@ -9,6 +9,7 @@ import { chromium } from 'playwright-core'
 
 const site = new URL(process.argv[2] || 'http://127.0.0.1:39563/shixu-dispatch/')
 assert(site.protocol === 'https:' || site.hostname === '127.0.0.1')
+const beijing = 'https://dashscope.aliyuncs.com'
 const target = 'https://provider.invalid'
 const other = 'https://second.invalid'
 const channel = process.env.DISPATCH_QA_BROWSER || 'chrome'
@@ -73,7 +74,7 @@ async function testRoute(route) {
     }
     return route.continue()
   }
-  if (!['https://provider.invalid', 'https://second.invalid'].includes(u.origin) || behavior === 'redirected') {
+  if (![target, other, beijing].includes(u.origin) || behavior === 'redirected') {
     errors.push('unexpected destination')
     return route.abort()
   }
@@ -92,6 +93,11 @@ async function testRoute(route) {
   if (anthropic && headers['anthropic-dangerous-direct-browser-access'] !== 'true')
     errors.push('missing CORS opt-in')
   const body = JSON.parse(payload)
+  if (u.origin === beijing) {
+    assert.equal(u.pathname, '/compatible-mode/v1/' + (embedding ? 'embeddings' : 'chat/completions'))
+    assert.equal(body.model, embedding ? 'text-embedding-v4' : 'qwen3.7-flash')
+    if (!embedding) assert.equal(body.enable_thinking, false)
+  }
   const tool = embedding ? 'embed' : anthropic ? body.tools?.[0]?.name : body.tools?.[0]?.function?.name
   requests.push({
     kind: tool,
@@ -184,6 +190,7 @@ const first = async (p) => {
   assert.equal(await p.inputValue('#gate-secret'), '')
 }
 async function fill(p, mode = 'device', key = testKey) {
+  if (!(await p.locator('#gate-settings').evaluate((el) => el.open))) await p.click('#gate-settings summary')
   await p.selectOption('#gate-provider', 'compatible')
   await p.fill('#gate-url', target + '/v1')
   await p.fill('#gate-model', 'qa-model')
@@ -518,6 +525,46 @@ try {
   pass('Forget connection only, one-session offline calculation, refresh prompts again and full local reset')
 
   await a.close()
+
+  const course = await device()
+  p = await course.newPage()
+  await first(p)
+  const previousCalls = requests.length
+  requireKey = testKey
+  assert.equal(await p.locator('#gate-form input:visible').count(), 1)
+  assert.equal(await p.inputValue('#gate-model'), 'qwen3.7-flash')
+  assert.equal(await p.inputValue('#gate-embedding'), 'text-embedding-v4')
+  assert.equal(await p.inputValue('#gate-url'), beijing + '/compatible-mode/v1')
+  await p.fill('#gate-secret', testKey)
+  await click(p, '#gate-form .gate-primary')
+  await waitForWork(p)
+  assert.equal(requests.length, previousCalls)
+  await click(p, '.profile-pick')
+  await click(p, '[data-act=probe]')
+  await visible(p, '#probe-result.success:has-text("text-embedding-v4（3 维）")')
+  assert.deepEqual(requests.slice(previousCalls).map((r) => r.kind), ['check_connection', 'embed'])
+  await p.fill('#profile-form [name=model]', 'qwen-plus')
+  await p.fill('#profile-form [name=embedding]', '123456')
+  await click(p, '#profile-form button[type=submit]')
+  await visible(p, '#probe-result.success')
+  await p.reload()
+  await waitForWork(p)
+  await click(p, '.profile-pick')
+  assert.equal(await p.inputValue('#profile-form [name=model]'), 'qwen-plus')
+  await click(p, '#use-bailian')
+  assert.equal(await p.inputValue('#profile-form [name=embedding]'), 'text-embedding-v4')
+  await click(p, '#profile-form button[type=submit]')
+  await visible(p, '#probe-result.success')
+  await click(p, '[data-act=probe]')
+  await visible(p, '#probe-result.success:has-text("qwen3.7-flash")')
+  await click(p, '[data-act=add-profile]')
+  assert.equal(await p.inputValue('#profile-form [name=model]'), 'qwen3.7-flash')
+  await p.fill('#profile-form [name=url]', other + '/v1')
+  await p.fill('#profile-form [name=key]', nextKey)
+  await click(p, '#use-bailian')
+  assert.equal(await p.inputValue('#profile-form [name=key]'), '')
+  await course.close()
+  pass('Key-only setup, both Beijing models, saved profile restore and destination isolation')
   assert.deepEqual(errors, [])
   state.devices = created
   state.passed = true

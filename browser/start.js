@@ -4,8 +4,9 @@ import sample from './preview.js'
 
 const $ = (s) => document.querySelector(s)
 const access = $('#access')
+const preset = device.defaults
 const endpoints = {
-  qwen: ['阿里云百炼 · 北京', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen-plus', 'openai'],
+  qwen: [preset.name, preset.url, preset.model, preset.protocol, preset.embedding],
   deepseek: ['DeepSeek', 'https://api.deepseek.com/v1', 'deepseek-chat', 'openai'],
   openai: ['OpenAI', 'https://api.openai.com/v1', 'gpt-4.1-mini', 'openai'],
   anthropic: ['Anthropic', 'https://api.anthropic.com/v1', '', 'anthropic'],
@@ -142,22 +143,27 @@ function ensureFirst() {
   history.replaceState(null, '', location.pathname + (ref ? '#desk/' + ref : ''))
   device.clearTab()
   action.innerHTML = `<h2>连接你的模型</h2>
-  <p class="gate-intro">首次使用，请填写自己的 API 密钥。</p>
+  <p class="gate-intro">使用课程配置时，只需填写 API Key。</p>
   <form id="gate-form" autocomplete="off">
+    <div class="gate-summary"><strong id="gate-destination"></strong><span id="gate-models"></span><span id="gate-endpoint"></span></div>
+    <label>API 密钥<span class="gate-field"><input type="password" id="gate-secret" placeholder="粘贴你的 API Key" required minlength="8" maxlength="4096" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" id="gate-eye" aria-label="显示密钥">${icon('eye')}</button></span></label>
+    <details id="gate-settings">
+    <summary>修改服务、模型和保存方式</summary>
     <div class="gate-controls">
       <label>模型服务<select id="gate-provider">${Object.entries(endpoints)
         .map(([k, v]) => `<option value="${k}">${v[0]}</option>`)
         .join('')}</select></label>
       <label>模型 ID<input id="gate-model" required maxlength="128" placeholder="填写模型名称" autocomplete="off" spellcheck="false"></label>
     </div>
-    <label class="gate-url">接口地址 · Base URL<code id="gate-endpoint"></code><input type="url" id="gate-url" required maxlength="280" placeholder="https://…/v1" autocomplete="off" spellcheck="false"></label>
-    <label>API 密钥<span class="gate-field"><input type="password" id="gate-secret" placeholder="输入服务商签发的 API Key" required minlength="8" maxlength="4096" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" id="gate-eye" aria-label="显示密钥">${icon('eye')}</button></span></label>
+    <label>接口地址 · Base URL<input type="url" id="gate-url" required maxlength="280" placeholder="https://…/v1" autocomplete="off" spellcheck="false"></label>
+    <label id="gate-vector">向量检索模型 ID · 可选<input id="gate-embedding" maxlength="128" placeholder="留空使用本地关键词检索" autocomplete="off" spellcheck="false"></label>
     <label>密钥保存方式<select id="gate-policy">
       <option value="device">记住此浏览器 · 本机加密</option>
       <option value="passphrase">每次用本地口令解锁</option>
       <option value="session">仅本次使用 · 刷新后忘记</option>
     </select></label>
     <label id="gate-new" hidden>本地口令<input type="password" id="gate-password" minlength="8" maxlength="256" autocomplete="new-password" placeholder="至少 8 位，忘记后需重新填写密钥"></label>
+    </details>
     <p class="gate-safe">${icon('lock', 16)}<span id="gate-how"></span></p>
     <p id="gate-error" role="alert" hidden></p>
     <button class="gate-primary" type="submit" disabled>进入工作台 ${icon('arrow', 20)}</button>
@@ -165,20 +171,33 @@ function ensureFirst() {
   const select = $('#gate-provider'),
     policy = $('#gate-policy')
   const url = $('#gate-url'),
-    model = $('#gate-model')
+    model = $('#gate-model'),
+    embedding = $('#gate-embedding'),
+    settings = $('#gate-settings')
+  settings.addEventListener('invalid', () => { settings.open = true }, true)
+  function summarize() {
+    $('#gate-destination').textContent = endpoints[select.value][0]
+    $('#gate-models').textContent =
+      (model.value.trim() || '请填写模型 ID') + ' · ' + (embedding.value.trim() || '本地关键词检索')
+    $('#gate-endpoint').textContent = url.value.trim() || '请填写接口地址'
+  }
+  model.oninput = embedding.oninput = summarize
   select.onchange = () => {
     const provider = endpoints[select.value]
     model.value = provider[2]
     url.value = provider[1]
-    url.readOnly = !!provider[1]
-    $('#gate-endpoint').textContent = provider[1]
-    $('#gate-endpoint').hidden = !provider[1]
-    url.hidden = !!provider[1]
+    embedding.value = provider[4] || ''
+    $('#gate-vector').hidden = embedding.disabled = provider[3] === 'anthropic'
+    summarize()
     $('#gate-secret').value = ''
     showError('')
   }
   url.addEventListener('input', () => {
     $('#gate-secret').value = ''
+    const provider = endpoints[select.value]
+    if (provider[1] && url.value !== provider[1])
+      select.value = provider[3] === 'anthropic' ? 'messages' : 'compatible'
+    summarize()
   })
   select.onchange()
   if (!device.storage) {
@@ -197,7 +216,7 @@ function ensureFirst() {
           ? '口令只用于本机解锁。'
           : policy.value === 'session'
             ? '刷新或关闭时忘记连接与本次记录。'
-            : '请只在可信设备保存。') + '密钥仅发给上方服务。建议使用限额密钥，实际调用可能计费。'
+            : '密钥加密保存在此浏览器。') + '仅直连上方服务，进入工作台不计费。模型调用和向量检索可能计费。'
   }
   policy.onchange()
   eye()
@@ -213,11 +232,11 @@ function ensureFirst() {
       model: model.value.trim(),
       protocol,
       url: url.value.trim(),
-      stream: true,
-      output: 'auto',
-      timeout: 60,
-      retries: 0,
-      embedding: '',
+      stream: preset.stream,
+      output: preset.output,
+      timeout: preset.timeout,
+      retries: preset.retries,
+      embedding: embedding.disabled ? '' : embedding.value.trim(),
     }
     void submit({
       kind: 'setup',
